@@ -79,6 +79,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 30px; }
 .values-strip { display: flex; align-items: center; justify-content: space-evenly; gap: 2rem; padding: 1.1rem 2rem; background: var(--accent); color: #332315; transform: rotate(-1.7deg); }
 .redesigned-page .values-strip p { color: inherit; font-size: 1.05rem; font-weight: 1000; white-space: nowrap; }
 .values-strip > span { font-size: 1.8rem; line-height: 1; }
+.values-strip > span { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.values-strip > span .ui-icon { width: 28px; height: 28px; stroke-width: 1.9; }
 .redesigned-page .tube-preview { margin-top: 110px; }
 .tube-preview > .section-intro, .two-parts > .section-intro, .start-section > .section-intro { text-align: center; justify-items: center; margin-bottom: 2.5rem; }
 .screen-demo { border: 1px solid #45413d; border-radius: 23px; background: #202225; overflow: hidden; box-shadow: 9px 9px 0 #0d0e1144; }
@@ -254,6 +256,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 30px; }
   .redesigned-page .values-strip p { font-size: .9375rem; }
   .values-strip p:last-of-type, .values-strip > span:last-child { display: none; }
   .values-strip > span { font-size: 1.5rem; }
+  .values-strip > span .ui-icon { width: 22px; height: 22px; }
   .redesigned-page .tube-preview { margin-top: 80px; }
   .tube-preview > .section-intro, .two-parts > .section-intro, .start-section > .section-intro { text-align: left; justify-items: start; margin-bottom: 2rem; }
   .screen-tabs { gap: .3rem; padding: .75rem .5rem; }
