@@ -3,247 +3,47 @@
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Tater Tube is a modern self-hosted media player and server with personal live TV, optional AI upscaling, and HDR Enhancement.">
+          <meta name="description" content="Meet Tater Tube: your self-hosted media server and friendly player for movies, shows, and your own TV channels.">
+          <meta name="theme-color" content="#17191b">
           <meta property="og:type" content="website">
-          <meta property="og:title" content="Tater Tube | Your media, your channels, every screen">
-          <meta property="og:description" content="Tater Tube is a modern self-hosted media player and server with personal live TV, optional AI upscaling, and HDR Enhancement.">
+          <meta property="og:title" content="Tater Tube | Your media. Your kind of TV.">
+          <meta property="og:description" content="Meet Tater Tube: your self-hosted media server and friendly player for movies, shows, and your own TV channels.">
           <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
           <meta name="twitter:card" content="summary_large_image">
-          <meta name="twitter:title" content="Tater Tube | Your media, your channels, every screen">
-          <meta name="twitter:description" content="Tater Tube is a modern self-hosted media player and server with personal live TV, optional AI upscaling, and HDR Enhancement.">
-          <meta name="twitter:image" content="https://tatertube.tv/assets/images/og-modern.png">
-          <title>Tater Tube | Your media, your channels, every screen</title>
+          <title>Tater Tube | Your media. Your kind of TV.</title>
           <link rel="icon" type="image/png" href="assets/images/player-mascot.png">
+          <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="assets/site.css?v=2bd6d4a77c6c">
-          <script src="assets/site.js?v=31f441f3871a" defer></script>
+          <link rel="stylesheet" href="assets/refresh.css?v=aeb2b27c4364">
+          <script src="assets/site.js?v=a34b628ed905" defer></script>
         </head>
-        <body class="modern-page" data-page="home">
+        <body class="modern-page redesigned-page" data-page="home">
+          <a class="skip-link" href="#main-content">Skip to content</a>
           <header class="site-header">
-            <a class="brand" href="index.html" aria-label="Tater Tube home">
-              <img class="modern-wordmark" src="assets/images/tater-tube-logo-modern.png" alt="Tater Tube">
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav">
-              <a class="nav-link is-active" href="index.html">Home</a>
-<a class="nav-link" href="player/index.html">Player</a>
+            <a class="brand" href="index.html" aria-label="Tater Tube home"><img src="assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="player/index.html">Player</a>
 <a class="nav-link" href="server/index.html">Server</a>
-<a class="nav-link" href="retro/index.html">Retro</a>
-<a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer">GitHub</a>
-            </nav>
+<a class="nav-link" href="docs/index.html">Docs</a>
+<a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main>
-
-    <section class="modern-hero">
-      <div class="modern-hero-copy">
-        <span class="eyebrow">Tater Tube Player + Server</span>
-        <h1 class="modern-hero-title">
-          <span>Your <strong class="title-accent">library.</strong></span>
-          <span>Your <strong class="title-accent">channels.</strong></span>
-          <span>Just press</span>
-          <span><strong class="title-accent">play.</strong></span>
-        </h1>
-        <p class="modern-hero-lede">A modern, self-hosted home for your movies, shows, and live channels—served by Tater Tube Server and made for the biggest screen in the room.</p>
-        <div class="hero-actions">
-          <a class="button button-steam" href="https://store.steampowered.com/app/5239420/Tater_Tube_Player/" target="_blank" rel="noreferrer"><span class="steam-button-brand" aria-hidden="true">Steam</span><span>Wishlist on Steam</span></a>
-          <a class="button button-app-store" href="https://apps.apple.com/us/app/tater-tube-player/id6811687667" target="_blank" rel="noreferrer"><span class="app-store-button-brand" aria-hidden="true">App Store</span><span>Get it for Apple TV</span></a>
-          <a class="button button-google-play" href="https://play.google.com/store/apps/details?id=com.tatertotterson.tatertubeplayer" target="_blank" rel="noreferrer"><span class="google-play-button-brand" aria-hidden="true">Google Play</span><span>Get it for Google TV</span></a>
-          <a class="button button-secondary" href="player/index.html">Explore the player</a>
-          <a class="button button-secondary" href="server/index.html">Explore the server</a>
-        </div>
-        <div class="platform-status" aria-label="Player platform availability">
-          <span class="is-steam"><strong>Steam + Steam Deck</strong> Wishlist now</span>
-          <span class="is-apple"><strong>Apple TV</strong> Available now</span>
-          <span class="is-google"><strong>Google TV</strong> Available now</span>
-        </div>
-      </div>
-      <figure class="player-showcase">
-        <div class="player-showcase-head">
-          <span>Current TV interface</span>
-          <span class="status-dot is-available">Apple TV + Google TV</span>
-        </div>
-        <img src="assets/images/player-tv-home.webp" alt="Tater Tube Player home screen with Continue Watching and recently added media">
-      </figure>
-    </section>
-
-    <section class="section modern-player-intro" id="player-preview">
-      <div class="section-head">
-        <span class="eyebrow">Playback comes first</span>
-        <h2>Your library feels at home on the TV.</h2>
-        <p>Tater Tube Player keeps the things you watch most within a few controller clicks, with artwork-forward browsing and clean playback controls built for the couch.</p>
-      </div>
-      <div class="grid grid-3 modern-feature-grid">
-        <article class="info-card">
-  <h3>Pick up where you left off</h3>
-  <p>Resume movies and episodes across paired screens with progress stored by your server.</p>
-  <div class="chip-row"><span class="chip">Continue Watching</span><span class="chip">Playback history</span></div>
-</article>
-
-        <article class="info-card">
-  <h3>Browse everything</h3>
-  <p>Move through movies, TV shows, folders, seasons, and episodes without leaving the player.</p>
-  <div class="chip-row"><span class="chip">Local libraries</span><span class="chip">Search</span></div>
-</article>
-
-        <article class="info-card">
-  <h3>Tune into your own TV</h3>
-  <p>Watch server-built Tube TV channels with guide data, bumpers, station IDs, and commercial breaks intact.</p>
-  <div class="chip-row"><span class="chip">Live TV</span><span class="chip">Channel guide</span></div>
-</article>
-
-      </div>
-    </section>
-
-    <section class="section picture-processing-section" id="picture-processing">
-      <div class="picture-processing-head">
-        <span class="eyebrow">Smarter picture · Your hardware</span>
-        <h2>Sharper detail. Brighter range. Built into playback.</h2>
-        <p>Tater Tube Server can shape compatible video for the screen in front of you. Both features are optional, run on your own server, and fall back safely when the selected processing path is unavailable.</p>
-      </div>
-      <div class="picture-processing-grid">
-        <article class="picture-processing-card is-ai">
-          <div class="picture-processing-card-head">
-            <span class="picture-processing-mark">AI ×2</span>
-            <span class="platform-badge is-first">Optional · Experimental</span>
-          </div>
-          <h3>Give lower-resolution video a sharper path to the big screen.</h3>
-          <p>When the connected TV has more pixels than the source, GPU-accelerated AI models can enhance compatible video by up to 2×. Auto Detect finds what your hardware can run, while automatic fallbacks keep playback moving.</p>
-          <div class="chip-row">
-            <span class="chip">FSRCNNX</span>
-            <span class="chip">ArtCNN</span>
-            <span class="chip">Anime4K</span>
-            <span class="chip">Auto Detect</span>
-          </div>
-        </article>
-        <article class="picture-processing-card is-hdr">
-          <div class="picture-processing-card-head">
-            <span class="picture-processing-mark">SDR → HDR10</span>
-            <span class="platform-badge is-first">Optional · Experimental</span>
-          </div>
-          <h3>Bring compatible SDR video into a richer HDR presentation.</h3>
-          <p>HDR Enhancement can produce an HDR10 presentation during transcoding for compatible players and displays. Choose Conservative, Balanced, or Vivid while native HDR media and SDR-only screens stay on their proper paths.</p>
-          <div class="chip-row">
-            <span class="chip">HDR10</span>
-            <span class="chip">3 strengths</span>
-            <span class="chip">Local processing</span>
-            <span class="chip">Safe fallback</span>
-          </div>
-        </article>
-      </div>
-      <div class="picture-processing-footer">
-        <div class="picture-processing-flow" aria-label="Tater Tube picture processing flow">
-          <span>Your media</span><b aria-hidden="true">→</b><span>Tater Tube Server</span><b aria-hidden="true">→</b><span>Best fit for this screen</span>
-        </div>
-        <div class="action-row">
-          <a class="button button-secondary" href="server/index.html#ai-upscaling">Explore AI upscaling</a>
-          <a class="button button-secondary" href="server/index.html">Explore server settings</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section modern-server-highlight" id="server-features">
-      <div class="modern-server-copy">
-        <span class="eyebrow">One system, end to end</span>
-        <h2>Your server does the heavy lifting.</h2>
-        <p>Tater Tube Server scans your movies and shows, resolves artwork, remembers playback, builds your Tube TV schedule, chooses direct play or transcoding for each screen, and can optionally enhance compatible video with AI upscaling and HDR Enhancement.</p>
-        <p>It is a complete self-hosted media platform—not another skin over Plex, Emby, or Jellyfin.</p>
-        <div class="grid grid-2 compact-feature-grid">
-          <article class="info-card">
-  <h3>Keep your library yours</h3>
-  <p>Choose the native Mac app or map local media into Docker, then serve it directly from your own hardware.</p>
-
-</article>
-
-          <article class="info-card">
-  <h3>Build your own live TV</h3>
-  <p>Turn movies and series into scheduled channels with guides, bumpers, station IDs, and commercial breaks.</p>
-
-</article>
-
-          <article class="info-card">
-  <h3>Play the best stream</h3>
-  <p>Use direct playback when the device supports it and server transcoding when it does not.</p>
-
-</article>
-
-          <article class="info-card">
-  <h3>Pair every screen</h3>
-  <p>Connect players with a short PIN and keep progress synchronized by the server.</p>
-
-</article>
-
-          <article class="info-card compact-feature-ai">
-            <div>
-              <span class="platform-badge is-first">Optional picture enhancement</span>
-              <h3>Sharper detail and expanded range, when you want them.</h3>
-              <p>AI Upscaling and HDR Enhancement run locally on compatible server hardware, with Auto Detect and safe playback fallbacks.</p>
-            </div>
-            <a class="button button-secondary" href="#picture-processing">See picture processing</a>
-          </article>
-        </div>
-        <div class="action-row">
-          <a class="button" href="server/index.html">Set up Tater Tube Server</a>
-        </div>
-      </div>
-      <figure class="server-mascot-panel">
-        <img src="assets/images/server-mascot-modern-v6.png" alt="Tater mascot standing beside a modern Tater Tube home media server">
-      </figure>
-    </section>
-
-    <section class="section platform-section">
-      <div class="section-head">
-        <span class="eyebrow">From handheld to living room</span>
-        <h2>One Tater Tube experience across every screen.</h2>
-        <p>The shared server contract keeps libraries, playback, and live channels consistent while each client feels native to its platform.</p>
-      </div>
-      <div class="grid grid-3 platform-grid">
-        <article class="platform-card">
-          <span class="platform-badge is-steam">Wishlist now</span>
-          <h3>Steam + Steam Deck</h3>
-          <p>The controller-first Qt player is coming to Steam. Wishlist it now and follow the Steam page for release updates.</p>
-          <div class="action-row"><a class="button button-steam" href="https://store.steampowered.com/app/5239420/Tater_Tube_Player/" target="_blank" rel="noreferrer"><span class="steam-button-brand" aria-hidden="true">Steam</span><span>Wishlist on Steam</span></a></div>
-        </article>
-        <article class="platform-card">
-          <span class="platform-badge is-apple">Available now</span>
-          <h3>Apple TV</h3>
-          <p>Download the native player free from the App Store for Apple TV running tvOS 18 or later.</p>
-          <div class="action-row"><a class="button button-app-store" href="https://apps.apple.com/us/app/tater-tube-player/id6811687667" target="_blank" rel="noreferrer"><span class="app-store-button-brand" aria-hidden="true">App Store</span><span>Get it for Apple TV</span></a></div>
-        </article>
-        <article class="platform-card">
-          <span class="platform-badge is-google">Available now</span>
-          <h3>Google TV</h3>
-          <p>Download the native player from Google Play for Google TV and Android TV, with remote-first browsing and playback.</p>
-          <div class="action-row"><a class="button button-google-play" href="https://play.google.com/store/apps/details?id=com.tatertotterson.tatertubeplayer" target="_blank" rel="noreferrer"><span class="google-play-button-brand" aria-hidden="true">Google Play</span><span>Get it for Google TV</span></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section retro-gateway">
-      <div class="retro-gateway-copy">
-        <span class="eyebrow">Another way to play</span>
-        <h2>Tater Tube Retro</h2>
-        <p>Choose the VCR-style 240-MP interface on Steam/Linux, a Pi 4 CRT, or a Pi 5 HDMI setup. Tater Tube Retro brings together Game Center, PC Link, Public Access, Tape Deck, and the complete retro module lineup.</p>
-        <div class="action-row">
-          <a class="button" href="retro/index.html">Explore Tater Tube Retro</a>
-          <a class="button button-secondary" href="images/index.html">Retro downloads</a>
-        </div>
-      </div>
-    </section>
-
-          </main>
+          <main id="main-content" tabindex="-1">
+    <section class="tube-welcome"><div class="welcome-copy"><span class="welcome-tag">Homegrown media. Extra personality.</span><h1>Your media.<br><span>Your kind of TV.</span></h1><p>Movies, shows, and channels that feel like home. Meet Tater Tube: your own media server, with a friendly player for the couch.</p><div class="action-row"><a class="button button-primary" href="#get-started"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get Tater Tube</a><a class="button button-outline" href="#meet-tube">Take a look around</a></div><div class="welcome-notes"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg>Self-hosted</span><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="m8 2 4 4 4-4"/></svg>Made for the couch</span><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg>Entirely yours</span></div></div><div class="welcome-art"><div class="tater-orbit" aria-hidden="true"></div><span class="art-spark" aria-hidden="true">✳</span><img src="assets/images/server-mascot-modern-v6.png" alt="Tater, a smiling potato robot, standing beside a home media server" width="1280" height="1280" fetchpriority="high"><div class="hello-sticker">Good TV.<span>Great company.</span></div></div></section>
+    <div class="values-strip"><p>Your library.</p><span aria-hidden="true">✳</span><p>Your channels.</p><span aria-hidden="true">✳</span><p>Your favorite spot on the couch.</p><span aria-hidden="true">✳</span></div>
+    <section class="tube-preview section" id="meet-tube"><div class="section-intro"><span class="eyebrow">Made for nights in</span><h2>Your favorites.<br>Front and center.</h2><p>A familiar face, a comfy seat, and something good to watch.</p></div><div class="screen-demo" data-tabs><div class="screen-tabs" role="tablist" aria-label="Explore the player"><a role="tab" id="tab-home" href="#screen-home" aria-controls="screen-home" aria-selected="true">Keep watching</a><a role="tab" id="tab-library" href="#screen-library" aria-controls="screen-library" aria-selected="false">Your library</a><a role="tab" id="tab-guide" href="#screen-guide" aria-controls="screen-guide" aria-selected="false">Your channels</a></div><figure role="tabpanel" id="screen-home" aria-labelledby="tab-home"><img src="assets/images/player-tv-home.webp" alt="Tater Tube Player's home screen with Continue Watching and recently added movies" width="1920" height="1080" loading="lazy"><figcaption>Pick up where you left off. Tater Tube Player shown with a fictional demo library.</figcaption></figure><figure role="tabpanel" id="screen-library" aria-labelledby="tab-library"><img src="assets/images/player-library-google-tv.webp" alt="Tater Tube Player on Google TV showing Continue Watching and recently added demo titles" width="1920" height="1080" loading="lazy"><figcaption>Your movies and shows, together in one place. Google TV player shown with a fictional demo library.</figcaption></figure><figure role="tabpanel" id="screen-guide" aria-labelledby="tab-guide"><img src="assets/images/player-guide-google-tv.webp" alt="Tater Tube Player on Google TV showing the Tube TV channel guide" width="1920" height="1080" loading="lazy"><figcaption>A channel lineup made from your own collection. Google TV player shown with a fictional demo lineup.</figcaption></figure></div></section>
+    <section class="why-grid section" aria-label="A little more Tater"><article><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 12 8L9 20Z"/></svg><h3>Right where you left it.</h3><p>Come back to your movies and episodes with progress remembered by your server.</p></article><article><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="m8 2 4 4 4-4"/></svg><h3>Your own little TV station.</h3><p>Turn your collection into scheduled channels. Tune in when choosing feels like too much.</p></article><article><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><h3>A home for your media.</h3><p>Run the server on your hardware and choose the media and services you connect.</p></article></section>
+    <section class="two-parts section"><div class="section-intro"><span class="eyebrow">Better together</span><h2>One little team.<br>A whole lot to watch.</h2><p>The server keeps it together. The player brings it to your screen.</p></div><div class="product-grid"><article class="product-card server-card"><div><span class="card-kicker">Tater Tube Server</span><h3>The home<br>for your collection.</h3><p>Bring your movies, shows, and music together on your Mac, server, or NAS.</p><a class="button button-dark" href="server/index.html">Meet the server</a></div><img src="assets/images/server-mascot-modern-v6.png" alt="" aria-hidden="true" loading="lazy" width="1280" height="1280"></article><article class="product-card player-card"><div><span class="card-kicker">Tater Tube Player</span><h3>Your seat<br>on the couch.</h3><p>Pair your screen, grab the remote, and get comfortable with your favorites.</p><a class="button button-dark" href="player/index.html">Meet the player</a></div><div class="mini-tv" aria-hidden="true"><img src="assets/images/player-tv-home.webp" alt="" loading="lazy" width="1920" height="1080"><span>Tater Tube · Your media, at home</span></div></article></div></section>
+    <section class="start-section section" id="get-started"><div class="section-intro"><span class="eyebrow">Let's get you growing</span><h2>A little setup.<br>A lot of movie nights.</h2><p>Start with a server for your media. Then pair a player on your favorite screen.</p></div><div class="setup-picker" data-tabs>
+      <div class="setup-tabs" role="tablist" aria-label="Server installation"><a role="tab" id="tab-macos" aria-controls="macos-server" aria-selected="true" href="#macos-server">macOS</a><a role="tab" id="tab-docker" aria-controls="docker-server" aria-selected="false" href="#docker-server">Docker &amp; Unraid</a></div>
+      <section class="setup-panel" role="tabpanel" id="macos-server" aria-labelledby="tab-macos" tabindex="0"><div><span class="eyebrow">A home on your Mac</span><h3>A little app. Your whole library.</h3><p>Apple Silicon · macOS 14 or newer</p><div class="action-row"><a class="button" href="https://github.com/TaterTotterson/tater-tube-server/releases/latest"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get the Mac app</a><a class="text-link" href="server/guide.html#macos-server">Read the setup guide</a></div></div><ol class="setup-steps"><li>Download the DMG from the latest release.</li><li>Drag Tater Tube Server into Applications and open it.</li><li>Add your media folders in the dashboard.</li></ol></section>
+      <section class="setup-panel" role="tabpanel" id="docker-server" aria-labelledby="tab-docker" tabindex="0"><div><span class="eyebrow">At home on your server</span><h3>Your NAS has a new favorite job.</h3><p>Docker · Linux · Unraid · amd64 &amp; arm64</p><div class="action-row"><a class="button" href="server/guide.html#docker-setup"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M2 3h5a5 5 0 0 1 5 3 5 5 0 0 1 5-3h5v16h-5a5 5 0 0 0-5 2 5 5 0 0 0-5-2H2Z"/></svg>Docker setup guide</a></div></div><ol class="setup-steps"><li>Create a container with a persistent config folder.</li><li>Map the media folders you want to share.</li><li>Open your server's dashboard on port 8080.</li></ol></section>
+    </div><div class="start-player"><div><h3>Got your server? Grab a player.</h3><p>Connect with your server address and a six-digit pairing code.</p></div><a class="button button-outline" href="player/index.html#player-downloads">Find your player</a></div></section>
+    <section class="faq-section section"><div class="section-intro"><span class="eyebrow">A few good questions</span><h2>Curious potatoes<br>welcome.</h2></div><div class="faq-list"><details><summary>Does Tater Tube include movies or shows?</summary><p>Tater Tube is a home for the media you bring. It does not include movies, shows, or a commercial TV subscription.</p></details><details><summary>Do I need both the server and the player?</summary><p>The modern Player connects to Tater Tube Server. Set up the server on your computer or NAS, add your library, then pair a player on your TV or Linux computer.</p></details><details><summary>Can I make my own live channels?</summary><p>Yes. Tube TV builds scheduled channels from your collection, including custom lineups, a guide, and optional bumpers and commercial breaks.</p></details><details><summary>Is Tater Assistant required?</summary><p>Tater Tube works on its own. Optional Tater Link features can connect it to your Tater Assistant setup.</p></details><details><summary>What about Tater Tube Retro?</summary><p>The Raspberry Pi edition still has a place here. Find its VCR-style modules, appliance images, and setup notes in the <a href="retro/index.html">Retro section</a>.</p></details></div></section>
+    <section class="community-band section"><span class="community-flower" aria-hidden="true">✳</span><div><span class="eyebrow">Good things grow together</span><h2>Something good is on.</h2><p>Have an idea, found a bug, or want to build along? Come say hello.</p></div><a class="button button-outline" href="https://github.com/TaterTotterson/Tater-Tube-Player"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>Find Tater Tube on GitHub</a></section>
+    </main>
           <footer class="site-footer">
-
-          <div>
-            <strong>Tater Tube</strong>
-            <p>Your media, your channels, every screen.</p>
-          </div>
-          <div class="footer-links">
-            <a href="player/index.html">Player</a>
-            <a href="server/index.html">Server</a>
-            <a href="retro/index.html">Tater Tube Retro</a>
-            <a href="privacy/index.html">Privacy</a>
-            <a href="https://github.com/TaterTotterson/tater-tube-server" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-
+            <div class="footer-main"><div class="footer-brand"><a href="index.html" aria-label="Tater Tube home"><img src="assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783" loading="lazy"></a><p>Homegrown media.<br>Extra personality.</p></div><div class="footer-column"><h2>Get comfortable</h2><a href="server/index.html">Get the server</a><a href="player/index.html">Get the player</a><a href="retro/index.html">Tater Tube Retro</a></div><div class="footer-column"><h2>A little guidance</h2><a href="docs/index.html">All guides</a><a href="server/guide.html">Server setup</a><a href="setup/index.html">Retro setup</a></div><div class="footer-column"><h2>Say hello</h2><a href="https://github.com/TaterTotterson/Tater-Tube-Player">Player on GitHub</a><a href="https://github.com/TaterTotterson/tater-tube-server">Server on GitHub</a><a href="https://github.com/TaterTotterson/Tater-Tube-Player/issues">Ideas &amp; issues</a><a href="https://taterassistant.com">Meet Tater Assistant</a></div></div>
+            <div class="footer-bottom"><p>Your media. Your kind of TV.</p><a href="privacy/index.html">Player privacy</a><a href="#">Back to top</a></div>
           </footer>
         </body>
         </html>

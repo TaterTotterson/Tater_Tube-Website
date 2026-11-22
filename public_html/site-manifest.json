@@ -1,11 +1,13 @@
 {
   "name": "Tater Tube Website",
-  "generated_at": "2026-10-24T14:06:37+00:00",
+  "generated_at": "2026-11-22T19:38:24+00:00",
   "repo": "https://github.com/TaterTotterson/Tater-Tube",
   "pages": [
     "index.html",
     "player/index.html",
     "server/index.html",
+    "server/guide.html",
+    "docs/index.html",
     "retro/index.html",
     "modules/index.html",
     "images/index.html",

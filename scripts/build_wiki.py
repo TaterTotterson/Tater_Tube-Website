@@ -10,6 +10,8 @@ import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 
+from site_content import icon, render_home_body, render_player_body, render_server_body, render_docs_body
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 WEBSITE_DIR = SCRIPT_DIR.parent
@@ -21,11 +23,6 @@ SOURCE_DOC_DIR = WEBSITE_DIR / "docs" / "source"
 SOURCE_CACHE_DIR = WEBSITE_DIR / ".cache" / "tater-tube-source"
 GITHUB_REPO = "https://github.com/TaterTotterson/Tater-Tube"
 LATEST_RELEASE = f"{GITHUB_REPO}/releases/latest"
-STEAM_GITHUB_REPO = "https://github.com/TaterTotterson/Tater-Tube-Steam"
-STEAM_LATEST_RELEASE = f"{STEAM_GITHUB_REPO}/releases/latest"
-STEAM_ONE_CLICK_INSTALLER = f"{STEAM_LATEST_RELEASE}/download/Install-Tater-Tube.desktop"
-STEAM_INSTALL_GUIDE = f"{STEAM_GITHUB_REPO}/blob/main/INSTALL.md"
-STEAM_PLAYER_STORE = "https://store.steampowered.com/app/5239420/Tater_Tube_Player/"
 APPLE_TV_APP_STORE = "https://apps.apple.com/us/app/tater-tube-player/id6811687667"
 GOOGLE_TV_GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.tatertotterson.tatertubeplayer"
 SERVER_GITHUB_REPO = "https://github.com/TaterTotterson/tater-tube-server"
@@ -35,10 +32,9 @@ PLAYER_SUPPORT = f"{PLAYER_GITHUB_REPO}/issues"
 GITHUB_ORG = "https://github.com/TaterTotterson"
 
 NAV_ITEMS = [
-    ("home", "Home", "index.html"),
     ("player", "Player", "player/index.html"),
     ("server", "Server", "server/index.html"),
-    ("retro", "Retro", "retro/index.html"),
+    ("docs", "Docs", "docs/index.html"),
 ]
 
 DOC_SOURCES = [
@@ -141,6 +137,7 @@ def ensure_dirs() -> None:
         PUBLIC_ROOT / "api",
         PUBLIC_ROOT / "privacy",
         PUBLIC_ROOT / "wiki",
+        PUBLIC_ROOT / "docs",
     ]:
         path.mkdir(parents=True, exist_ok=True)
 
@@ -153,9 +150,10 @@ def nav_html(base: str, active: str) -> str:
     links = []
     for key, label, href in NAV_ITEMS:
         class_name = "nav-link is-active" if key == active else "nav-link"
-        links.append(f'<a class="{class_name}" href="{base}{href}">{escape(label)}</a>')
+        current = ' aria-current="page"' if key == active else ''
+        links.append(f'<a class="{class_name}" href="{base}{href}"{current}>{escape(label)}</a>')
     links.append(
-        f'<a class="nav-link nav-link-github" href="{GITHUB_ORG}" target="_blank" rel="noreferrer">GitHub</a>'
+        f'<a class="nav-link nav-link-github" href="{GITHUB_ORG}" target="_blank" rel="noreferrer">{icon("github")}GitHub</a>'
     )
     return "\n".join(links)
 
@@ -171,77 +169,44 @@ def page_template(
 ) -> str:
     base = page_base(depth)
     css_version = asset_version("site.css")
+    refresh_version = asset_version("refresh.css")
     js_version = asset_version("site.js")
-    favicon_name = "player-mascot.png" if theme == "modern" else "tater-tube-logo.png"
-    social_image = (
-        "https://tatertube.tv/assets/images/og-modern.png"
-        if theme == "modern"
-        else "https://tatertube.tv/assets/images/tater-tube-boot.png"
-    )
-    if theme == "modern":
-        brand_html = f'<img class="modern-wordmark" src="{base}assets/images/tater-tube-logo-modern.png" alt="Tater Tube">'
-    else:
-        brand_html = f'<img src="{base}assets/images/tater-tube-logo.png" alt="Tater Tube">'
-    if theme == "modern":
-        footer_html = f"""
-          <div>
-            <strong>Tater Tube</strong>
-            <p>Your media, your channels, every screen.</p>
-          </div>
-          <div class="footer-links">
-            <a href="{base}player/index.html">Player</a>
-            <a href="{base}server/index.html">Server</a>
-            <a href="{base}retro/index.html">Tater Tube Retro</a>
-            <a href="{base}privacy/index.html">Privacy</a>
-            <a href="{SERVER_GITHUB_REPO}" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-        """
-    else:
-        footer_html = f"""
-          <p>Tater Tube Retro is the VCR-style way to play, with dedicated apps, appliance images, and documentation.</p>
-          <p><a href="{base}index.html">Explore Tater Tube Player + Server</a> · <a href="{base}privacy/index.html">Privacy</a> · <a href="{GITHUB_REPO}" target="_blank" rel="noreferrer">Retro project on GitHub</a></p>
-        """
-    return textwrap.dedent(
-        f"""\
+    breadcrumb = "" if nav_key in {"home", "player", "server", "docs"} else f'<div class="docs-breadcrumb"><a href="{base}docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>{escape(title.split("|")[0].strip())}</span></div>'
+    return textwrap.dedent(f"""\
         <!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <meta name="description" content="{escape(description)}">
+          <meta name="theme-color" content="#17191b">
           <meta property="og:type" content="website">
           <meta property="og:title" content="{escape(title)}">
           <meta property="og:description" content="{escape(description)}">
-          <meta property="og:image" content="{social_image}">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
           <meta name="twitter:card" content="summary_large_image">
-          <meta name="twitter:title" content="{escape(title)}">
-          <meta name="twitter:description" content="{escape(description)}">
-          <meta name="twitter:image" content="{social_image}">
           <title>{escape(title)}</title>
-          <link rel="icon" type="image/png" href="{base}assets/images/{favicon_name}">
+          <link rel="icon" type="image/png" href="{base}assets/images/player-mascot.png">
+          <link rel="preload" href="{base}assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="{base}assets/site.css?v={css_version}">
+          <link rel="stylesheet" href="{base}assets/refresh.css?v={refresh_version}">
           <script src="{base}assets/site.js?v={js_version}" defer></script>
         </head>
-        <body class="{escape(theme)}-page" data-page="{escape(nav_key)}">
+        <body class="{escape(theme)}-page redesigned-page" data-page="{escape(nav_key)}">
+          <a class="skip-link" href="#main-content">Skip to content</a>
           <header class="site-header">
-            <a class="brand" href="{base}index.html" aria-label="Tater Tube home">
-              {brand_html}
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav">
-              {nav_html(base, nav_key)}
-            </nav>
+            <a class="brand" href="{base}index.html" aria-label="Tater Tube home"><img src="{base}assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">{nav_html(base, nav_key)}</nav>
           </header>
-          <main>
-            {body}
-          </main>
+          <main id="main-content" tabindex="-1">{breadcrumb}{body}</main>
           <footer class="site-footer">
-            {footer_html}
+            <div class="footer-main"><div class="footer-brand"><a href="{base}index.html" aria-label="Tater Tube home"><img src="{base}assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783" loading="lazy"></a><p>Homegrown media.<br>Extra personality.</p></div><div class="footer-column"><h2>Get comfortable</h2><a href="{base}server/index.html">Get the server</a><a href="{base}player/index.html">Get the player</a><a href="{base}retro/index.html">Tater Tube Retro</a></div><div class="footer-column"><h2>A little guidance</h2><a href="{base}docs/index.html">All guides</a><a href="{base}server/guide.html">Server setup</a><a href="{base}setup/index.html">Retro setup</a></div><div class="footer-column"><h2>Say hello</h2><a href="{PLAYER_GITHUB_REPO}">Player on GitHub</a><a href="{SERVER_GITHUB_REPO}">Server on GitHub</a><a href="{PLAYER_SUPPORT}">Ideas &amp; issues</a><a href="https://taterassistant.com">Meet Tater Assistant</a></div></div>
+            <div class="footer-bottom"><p>Your media. Your kind of TV.</p><a href="{base}privacy/index.html">Player privacy</a><a href="#">Back to top</a></div>
           </footer>
         </body>
         </html>
-        """
-    )
+    """)
 
 
 def write_page(path: Path, content: str) -> None:
@@ -256,15 +221,6 @@ def chip(label: str) -> str:
 def action_link(label: str, href: str, *, secondary: bool = False) -> str:
     class_name = "button button-secondary" if secondary else "button"
     return f'<a class="{class_name}" href="{escape(href)}">{escape(label)}</a>'
-
-
-def steam_store_button(label: str = "Wishlist on Steam") -> str:
-    return (
-        f'<a class="button button-steam" href="{STEAM_PLAYER_STORE}" target="_blank" rel="noreferrer">'
-        '<span class="steam-button-brand" aria-hidden="true">Steam</span>'
-        f'<span>{escape(label)}</span>'
-        "</a>"
-    )
 
 
 def apple_tv_store_button(label: str = "Get it for Apple TV") -> str:
@@ -358,276 +314,47 @@ def image_download_card(image: dict[str, object]) -> str:
     )
 
 
-def steam_download_card() -> str:
-    return textwrap.dedent(
-        f"""\
-        <article class="download-card download-card-featured" data-release-card data-release-repo="TaterTotterson/Tater-Tube-Steam" data-release-asset="steam-installer">
-          <div>
-            <span class="eyebrow">One-click setup</span>
-            <h3>Steam Deck &amp; Linux</h3>
-            <p>Run the desktop installer once. It downloads the complete Tater Tube release without <code>sudo</code> and asks Steam to add Tater Tube to your non-Steam library.</p>
-            <div class="chip-row">{chip("Steam Deck")}{chip("Linux x86_64")}{chip("No sudo")}</div>
-          </div>
-          <dl class="download-meta">
-            <div>
-              <dt>Version</dt>
-              <dd data-release-version>Latest</dd>
-            </div>
-            <div>
-              <dt>File</dt>
-              <dd data-release-file>Install-Tater-Tube.desktop</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd data-release-size>Checking latest release...</dd>
-            </div>
-          </dl>
-          <div class="release-actions">
-            <a class="button" href="{STEAM_ONE_CLICK_INSTALLER}" data-download-link>Download one-click installer</a>
-            <a class="button button-secondary" href="{STEAM_INSTALL_GUIDE}" target="_blank" rel="noreferrer">Setup guide</a>
-            <a class="button button-secondary" href="{STEAM_LATEST_RELEASE}" target="_blank" rel="noreferrer" data-release-card-link>Release notes</a>
-          </div>
-        </article>
-        """
-    )
+def product_links() -> dict[str, str]:
+    return {
+        "server": SERVER_GITHUB_REPO,
+        "server_release": SERVER_LATEST_RELEASE,
+        "player": PLAYER_GITHUB_REPO,
+        "player_release": f"{PLAYER_GITHUB_REPO}/releases/latest",
+        "apple": APPLE_TV_APP_STORE,
+        "google": GOOGLE_TV_GOOGLE_PLAY,
+    }
 
 
 def render_home_page() -> str:
-    body = f"""
-    <section class="modern-hero">
-      <div class="modern-hero-copy">
-        <span class="eyebrow">Tater Tube Player + Server</span>
-        <h1 class="modern-hero-title">
-          <span>Your <strong class="title-accent">library.</strong></span>
-          <span>Your <strong class="title-accent">channels.</strong></span>
-          <span>Just press</span>
-          <span><strong class="title-accent">play.</strong></span>
-        </h1>
-        <p class="modern-hero-lede">A modern, self-hosted home for your movies, shows, and live channels—served by Tater Tube Server and made for the biggest screen in the room.</p>
-        <div class="hero-actions">
-          {steam_store_button()}
-          {apple_tv_store_button()}
-          {google_tv_store_button()}
-          {action_link("Explore the player", "player/index.html", secondary=True)}
-          {action_link("Explore the server", "server/index.html", secondary=True)}
-        </div>
-        <div class="platform-status" aria-label="Player platform availability">
-          <span class="is-steam"><strong>Steam + Steam Deck</strong> Wishlist now</span>
-          <span class="is-apple"><strong>Apple TV</strong> Available now</span>
-          <span class="is-google"><strong>Google TV</strong> Available now</span>
-        </div>
-      </div>
-      <figure class="player-showcase">
-        <div class="player-showcase-head">
-          <span>Current TV interface</span>
-          <span class="status-dot is-available">Apple TV + Google TV</span>
-        </div>
-        <img src="assets/images/player-tv-home.webp" alt="Tater Tube Player home screen with Continue Watching and recently added media">
-      </figure>
-    </section>
-
-    <section class="section modern-player-intro" id="player-preview">
-      <div class="section-head">
-        <span class="eyebrow">Playback comes first</span>
-        <h2>Your library feels at home on the TV.</h2>
-        <p>Tater Tube Player keeps the things you watch most within a few controller clicks, with artwork-forward browsing and clean playback controls built for the couch.</p>
-      </div>
-      <div class="grid grid-3 modern-feature-grid">
-        {simple_card("Pick up where you left off", "Resume movies and episodes across paired screens with progress stored by your server.", ["Continue Watching", "Playback history"])}
-        {simple_card("Browse everything", "Move through movies, TV shows, folders, seasons, and episodes without leaving the player.", ["Local libraries", "Search"])}
-        {simple_card("Tune into your own TV", "Watch server-built Tube TV channels with guide data, bumpers, station IDs, and commercial breaks intact.", ["Live TV", "Channel guide"])}
-      </div>
-    </section>
-
-    <section class="section picture-processing-section" id="picture-processing">
-      <div class="picture-processing-head">
-        <span class="eyebrow">Smarter picture · Your hardware</span>
-        <h2>Sharper detail. Brighter range. Built into playback.</h2>
-        <p>Tater Tube Server can shape compatible video for the screen in front of you. Both features are optional, run on your own server, and fall back safely when the selected processing path is unavailable.</p>
-      </div>
-      <div class="picture-processing-grid">
-        <article class="picture-processing-card is-ai">
-          <div class="picture-processing-card-head">
-            <span class="picture-processing-mark">AI ×2</span>
-            <span class="platform-badge is-first">Optional · Experimental</span>
-          </div>
-          <h3>Give lower-resolution video a sharper path to the big screen.</h3>
-          <p>When the connected TV has more pixels than the source, GPU-accelerated AI models can enhance compatible video by up to 2×. Auto Detect finds what your hardware can run, while automatic fallbacks keep playback moving.</p>
-          <div class="chip-row">
-            <span class="chip">FSRCNNX</span>
-            <span class="chip">ArtCNN</span>
-            <span class="chip">Anime4K</span>
-            <span class="chip">Auto Detect</span>
-          </div>
-        </article>
-        <article class="picture-processing-card is-hdr">
-          <div class="picture-processing-card-head">
-            <span class="picture-processing-mark">SDR → HDR10</span>
-            <span class="platform-badge is-first">Optional · Experimental</span>
-          </div>
-          <h3>Bring compatible SDR video into a richer HDR presentation.</h3>
-          <p>HDR Enhancement can produce an HDR10 presentation during transcoding for compatible players and displays. Choose Conservative, Balanced, or Vivid while native HDR media and SDR-only screens stay on their proper paths.</p>
-          <div class="chip-row">
-            <span class="chip">HDR10</span>
-            <span class="chip">3 strengths</span>
-            <span class="chip">Local processing</span>
-            <span class="chip">Safe fallback</span>
-          </div>
-        </article>
-      </div>
-      <div class="picture-processing-footer">
-        <div class="picture-processing-flow" aria-label="Tater Tube picture processing flow">
-          <span>Your media</span><b aria-hidden="true">→</b><span>Tater Tube Server</span><b aria-hidden="true">→</b><span>Best fit for this screen</span>
-        </div>
-        <div class="action-row">
-          <a class="button button-secondary" href="server/index.html#ai-upscaling">Explore AI upscaling</a>
-          <a class="button button-secondary" href="server/index.html">Explore server settings</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section modern-server-highlight" id="server-features">
-      <div class="modern-server-copy">
-        <span class="eyebrow">One system, end to end</span>
-        <h2>Your server does the heavy lifting.</h2>
-        <p>Tater Tube Server scans your movies and shows, resolves artwork, remembers playback, builds your Tube TV schedule, chooses direct play or transcoding for each screen, and can optionally enhance compatible video with AI upscaling and HDR Enhancement.</p>
-        <p>It is a complete self-hosted media platform—not another skin over Plex, Emby, or Jellyfin.</p>
-        <div class="grid grid-2 compact-feature-grid">
-          {simple_card("Keep your library yours", "Choose the native Mac app or map local media into Docker, then serve it directly from your own hardware.")}
-          {simple_card("Build your own live TV", "Turn movies and series into scheduled channels with guides, bumpers, station IDs, and commercial breaks.")}
-          {simple_card("Play the best stream", "Use direct playback when the device supports it and server transcoding when it does not.")}
-          {simple_card("Pair every screen", "Connect players with a short PIN and keep progress synchronized by the server.")}
-          <article class="info-card compact-feature-ai">
-            <div>
-              <span class="platform-badge is-first">Optional picture enhancement</span>
-              <h3>Sharper detail and expanded range, when you want them.</h3>
-              <p>AI Upscaling and HDR Enhancement run locally on compatible server hardware, with Auto Detect and safe playback fallbacks.</p>
-            </div>
-            <a class="button button-secondary" href="#picture-processing">See picture processing</a>
-          </article>
-        </div>
-        <div class="action-row">
-          {action_link("Set up Tater Tube Server", "server/index.html")}
-        </div>
-      </div>
-      <figure class="server-mascot-panel">
-        <img src="assets/images/server-mascot-modern-v6.png" alt="Tater mascot standing beside a modern Tater Tube home media server">
-      </figure>
-    </section>
-
-    <section class="section platform-section">
-      <div class="section-head">
-        <span class="eyebrow">From handheld to living room</span>
-        <h2>One Tater Tube experience across every screen.</h2>
-        <p>The shared server contract keeps libraries, playback, and live channels consistent while each client feels native to its platform.</p>
-      </div>
-      <div class="grid grid-3 platform-grid">
-        <article class="platform-card">
-          <span class="platform-badge is-steam">Wishlist now</span>
-          <h3>Steam + Steam Deck</h3>
-          <p>The controller-first Qt player is coming to Steam. Wishlist it now and follow the Steam page for release updates.</p>
-          <div class="action-row">{steam_store_button()}</div>
-        </article>
-        <article class="platform-card">
-          <span class="platform-badge is-apple">Available now</span>
-          <h3>Apple TV</h3>
-          <p>Download the native player free from the App Store for Apple TV running tvOS 18 or later.</p>
-          <div class="action-row">{apple_tv_store_button()}</div>
-        </article>
-        <article class="platform-card">
-          <span class="platform-badge is-google">Available now</span>
-          <h3>Google TV</h3>
-          <p>Download the native player from Google Play for Google TV and Android TV, with remote-first browsing and playback.</p>
-          <div class="action-row">{google_tv_store_button()}</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section retro-gateway">
-      <div class="retro-gateway-copy">
-        <span class="eyebrow">Another way to play</span>
-        <h2>Tater Tube Retro</h2>
-        <p>Choose the VCR-style 240-MP interface on Steam/Linux, a Pi 4 CRT, or a Pi 5 HDMI setup. Tater Tube Retro brings together Game Center, PC Link, Public Access, Tape Deck, and the complete retro module lineup.</p>
-        <div class="action-row">
-          {action_link("Explore Tater Tube Retro", "retro/index.html")}
-          {action_link("Retro downloads", "images/index.html", secondary=True)}
-        </div>
-      </div>
-    </section>
-    """
     return page_template(
-        "Tater Tube | Your media, your channels, every screen",
-        "Tater Tube is a modern self-hosted media player and server with personal live TV, optional AI upscaling, and HDR Enhancement.",
-        body,
-        nav_key="home",
-        theme="modern",
+        "Tater Tube | Your media. Your kind of TV.",
+        "Meet Tater Tube: your self-hosted media server and friendly player for movies, shows, and your own TV channels.",
+        render_home_body(product_links()), nav_key="home", theme="modern",
     )
 
 
 def render_player_page() -> str:
-    body = f"""
-    <section class="section modern-subhero">
-      <div class="modern-subhero-copy">
-        <span class="eyebrow">Tater Tube Player</span>
-        <h1>Made for the <strong class="title-accent">couch.</strong> Built around your <strong class="title-accent">media.</strong></h1>
-        <p>Browse your library, pick up where you left off, discover something new, or tune into Live TV—all through a controller-first player powered by Tater Tube Server.</p>
-        <div class="hero-actions">
-          {steam_store_button()}
-          {apple_tv_store_button()}
-          {google_tv_store_button()}
-          {action_link("See what works today", "#player-today", secondary=True)}
-          {action_link("Set up the server", "../server/index.html", secondary=True)}
-        </div>
-        <div class="platform-status">
-          <span class="is-steam"><strong>Steam + Steam Deck</strong> Wishlist now</span>
-          <span class="is-apple"><strong>Apple TV</strong> Available now</span>
-          <span class="is-google"><strong>Google TV</strong> Available now</span>
-        </div>
-      </div>
-      <figure class="player-showcase">
-        <div class="player-showcase-head"><span>Current TV interface</span><span class="status-dot is-available">Apple TV + Google TV</span></div>
-        <img src="../assets/images/player-tv-home.webp" alt="Tater Tube Player home screen with Continue Watching and recently added media">
-      </figure>
-    </section>
-
-    <section class="section" id="player-today">
-      <div class="section-head">
-        <span class="eyebrow">Working today</span>
-        <h2>Everything a focused player needs.</h2>
-        <p>The Steam, Apple TV, and Google TV players connect to a real Tater Tube Server and cover the complete living-room journey.</p>
-      </div>
-      <div class="grid grid-3 modern-feature-grid">
-        {simple_card("Pair in a few steps", "Enter the server address and six-digit PIN, then keep the paired player ready for the next session.", ["Six-digit PIN", "Named players"])}
-        {simple_card("Find something quickly", "Browse local collections, folders, shows, seasons, and discovery feeds with incremental results.", ["Library", "Search", "Discovery"])}
-        {simple_card("Resume without guessing", "Load saved positions and report progress while movies and episodes play.", ["Continue Watching", "Progress"])}
-        {simple_card("Watch your channels", "Tune into server-built Tube TV with now/next information and scheduled breaks preserved.", ["Live TV", "HLS", "Guide"])}
-        {simple_card("Direct play first", "Play compatible media directly, then fall back to audio-only or full H.264 transcoding when needed.", ["Direct play", "Transcoding"])}
-        {simple_card("Made for the couch", "Use controller, keyboard, remote-style focus, or touch with clear states and auto-hiding playback controls.", ["Controller", "Remote", "Touch"])}
-      </div>
-    </section>
-
-    <section class="section player-connection">
-      <div class="section-head">
-        <span class="eyebrow">One shared contract</span>
-        <h2>Native clients, one consistent media home.</h2>
-        <p>Steam, Apple TV, and Google TV use platform-specific interfaces while Tater Tube Server remains the source of truth for catalogs, artwork, playback plans, streams, live schedules, and progress.</p>
-      </div>
-      <div class="connection-flow" aria-label="Tater Tube playback flow">
-        <div><strong>Your media</strong><span>Movies, shows, and channels</span></div>
-        <div><strong>Tater Tube Server</strong><span>Catalog, artwork, playback, and history</span></div>
-        <div><strong>Tater Tube Player</strong><span>The right experience for every screen</span></div>
-      </div>
-    </section>
-    """
     return page_template(
-        "Tater Tube Player | Modern self-hosted media playback",
-        "Get Tater Tube Player for Steam, Apple TV, or Google TV for modern, artwork-first playback from Tater Tube Server.",
-        body,
-        nav_key="player",
-        depth=1,
-        theme="modern",
+        "Player | Tater Tube",
+        "Get Tater Tube Player for Apple TV, Google TV, Android TV, or Linux. Pair with your own Tater Tube Server and settle in with your favorites.",
+        render_player_body(product_links()), nav_key="player", depth=1, theme="modern",
     )
 
+
+def render_server_page() -> str:
+    return page_template(
+        "Server | Tater Tube",
+        "A home for your movies, shows, music, and channels. Set up Tater Tube Server on your Mac, Linux server, or NAS.",
+        render_server_body(product_links()), nav_key="server", depth=1, theme="modern",
+    )
+
+
+def render_docs_page() -> str:
+    return page_template(
+        "Docs | Tater Tube",
+        "Find setup guides for Tater Tube Server, Player, Raspberry Pi Retro, and more.",
+        render_docs_body(), nav_key="docs", depth=1, theme="modern",
+    )
 
 def render_privacy_page() -> str:
     body = f"""
@@ -671,7 +398,7 @@ def render_privacy_page() -> str:
         <section id="scope">
           <span class="privacy-section-number">01</span>
           <h2>Scope</h2>
-          <p>This policy describes how Tater Tube Player handles information on supported platforms, including Steam, Apple TV, and Google TV. Tater Tube Player is a client for a Tater Tube Server selected and operated by the user.</p>
+          <p>This policy describes how Tater Tube Player handles information on supported platforms, including Linux, Apple TV, and Google TV. Tater Tube Player is a client for a Tater Tube Server selected and operated by the user.</p>
           <p>The Player does not require a Tater account and does not include advertising, behavioral analytics, or tracking technology. Tater Totterson AI LLC does not collect personal information through the Player.</p>
         </section>
 
@@ -705,7 +432,7 @@ def render_privacy_page() -> str:
         <section id="platforms">
           <span class="privacy-section-number">06</span>
           <h2>Platform services</h2>
-          <p>Apple, Google, Valve, and other distribution platforms may independently process account, installation, device, purchase, or usage information under their own privacy policies. Tater Tube Player does not use platform account information for advertising or analytics.</p>
+          <p>Apple, Google, and other distribution platforms may independently process account, installation, device, purchase, or usage information under their own privacy policies. Tater Tube Player does not use platform account information for advertising or analytics.</p>
         </section>
 
         <section id="choices">
@@ -744,9 +471,9 @@ def render_retro_page() -> str:
     cards = "\n".join(
         [
             simple_card(
-                "Steam Deck & Linux",
-                "Download the one-click desktop installer. It installs without sudo and adds Tater Tube to Steam as a non-Steam game.",
-                ["One-click install", "Steam Deck", "Linux x86_64"],
+                "Your favorite CRT",
+                "Turn a Raspberry Pi 4 and a composite CRT into a dedicated VCR-style media box.",
+                ["Pi 4", "NTSC + PAL", "Composite"],
             ),
             simple_card(
                 "Raspberry Pi Appliance",
@@ -767,14 +494,14 @@ def render_retro_page() -> str:
       <div class="hero-copy">
         <span class="eyebrow">The VCR-style 240-MP interface</span>
         <h1>Tater Tube Retro</h1>
-        <p>A VCR-style frontend for Steam Deck, Linux, and CRT or HDMI Raspberry Pi builds, led by The Tube: shared server-built TV channels, local libraries, and Discovery alongside Video on Demand, OTA, Public Access, Tape Deck, Game Center, PC Link, and local files.</p>
+        <p>A VCR-style frontend for CRT or HDMI Raspberry Pi builds, led by The Tube: shared server-built TV channels, local libraries, and Discovery alongside Video on Demand, OTA, Public Access, Tape Deck, Game Center, PC Link, and local files.</p>
         <div class="hero-actions">
           {action_link("Retro downloads", "../images/index.html")}
           {action_link("Setup guide", "../setup/index.html", secondary=True)}
           {action_link("View modules", "../modules/index.html", secondary=True)}
         </div>
         <div class="hero-facts" aria-label="Tater Tube highlights">
-          <span>Steam Deck one-click install</span>
+          <span>Raspberry Pi appliance</span>
           <span>Pi 4 CRT composite</span>
           <span>Pi 5 HDMI auto</span>
         </div>
@@ -839,7 +566,7 @@ def render_retro_page() -> str:
     """
     return page_template(
         "Tater Tube Retro | VCR-style media frontend",
-        "Tater Tube is a VCR-style media frontend for Steam Deck, Linux x86_64, Raspberry Pi CRT composite, and Pi 5 HDMI builds.",
+        "Tater Tube is a VCR-style media frontend for Raspberry Pi CRT composite and Pi 5 HDMI builds.",
         body,
         nav_key="retro",
         depth=1,
@@ -921,29 +648,7 @@ def render_images_page() -> str:
       <div class="section-head">
         <span class="eyebrow">Tater Tube Retro</span>
         <h1>Retro Downloads</h1>
-        <p>Use the one-click installer for Steam Deck or Linux. For Raspberry Pi, choose the ready-to-flash image that matches your display.</p>
-      </div>
-      <div class="section-head section-head-subsection">
-        <span class="eyebrow">Desktop edition</span>
-        <h2>Steam Deck &amp; Linux</h2>
-        <p>On Steam Deck, switch to Desktop Mode before downloading. Open the installer, approve the execution prompt, and leave it open while it downloads the complete release.</p>
-        <div class="latest-release-panel" data-latest-release data-release-repo="TaterTotterson/Tater-Tube-Steam">
-          <div>
-            <span class="release-label">Latest Steam release</span>
-            <strong data-release-tag>Checking...</strong>
-            <span data-release-status>The one-click installer loads from GitHub.</span>
-          </div>
-          <a class="button button-secondary" href="{STEAM_LATEST_RELEASE}" target="_blank" rel="noreferrer" data-release-link>Open Steam release</a>
-        </div>
-      </div>
-      <div class="grid download-grid download-grid-featured">
-        {steam_download_card()}
-      </div>
-      <div class="flow-strip flow-strip-four install-flow">
-        <div><strong>1. Desktop Mode</strong><span>Open Steam Deck's desktop</span></div>
-        <div><strong>2. Download</strong><span>Grab the one-click installer</span></div>
-        <div><strong>3. Run Once</strong><span>Approve and let it finish</span></div>
-        <div><strong>4. Play</strong><span>Launch Tater Tube from Steam</span></div>
+        <p>Choose the ready-to-flash Raspberry Pi image that matches your display.</p>
       </div>
     </section>
 
@@ -982,14 +687,14 @@ def render_images_page() -> str:
     """
     return page_template(
         "Retro Downloads | Tater Tube",
-        "Download Tater Tube Retro for Steam Deck and Linux with the one-click installer, or choose a ready-to-flash Raspberry Pi image.",
+        "Download a ready-to-flash Raspberry Pi image for Tater Tube Retro.",
         body,
         nav_key="retro",
         depth=1,
     )
 
 
-def render_server_page() -> str:
+def render_server_guide_page() -> str:
     docker_compose = """services:
   tater-tube-server:
     image: ghcr.io/tatertotterson/tater-tube-server:latest
@@ -1061,7 +766,7 @@ def render_server_page() -> str:
       </figure>
     </section>
 
-    <section class="section split-section">
+    <section class="section split-section" id="docker-setup">
       <div class="split-copy">
         <span class="eyebrow">Docker + Unraid</span>
         <h2>Prefer a container? Start with the latest image.</h2>
@@ -1252,7 +957,7 @@ def render_server_page() -> str:
     </section>
     """
     return page_template(
-        "Server | Tater Tube",
+        "Server setup guide | Tater Tube",
         "Tater Tube Server setup for the native macOS app, Docker, Tube TV, local libraries, Newznab Stream, player pairing, activity, hardware transcoding, and optional AI upscaling.",
         body,
         nav_key="server",
@@ -1274,21 +979,7 @@ def render_setup_page() -> str:
       <div class="section-head">
         <span class="eyebrow">Tater Tube Retro</span>
         <h1>Retro Setup</h1>
-        <p>Choose the Steam Deck/Linux installer or a ready-to-flash Raspberry Pi image, then configure modules from Settings inside Tater Tube.</p>
-      </div>
-      <div class="section-head section-head-subsection">
-        <span class="eyebrow">Steam Deck &amp; Linux</span>
-        <h2>Install Tater Tube into Steam in one pass.</h2>
-        <p>On Steam Deck, switch to Desktop Mode first. Download and open <code>Install-Tater-Tube.desktop</code>, approve the execution prompt, and leave it open while the full release downloads. The installer runs without <code>sudo</code> and asks Steam to add Tater Tube to the non-Steam library.</p>
-        <div class="action-row">
-          {action_link("Download one-click installer", STEAM_ONE_CLICK_INSTALLER)}
-          {action_link("Full Steam setup guide", STEAM_INSTALL_GUIDE, secondary=True)}
-        </div>
-      </div>
-      <div class="grid grid-3">
-        {simple_card("1. Desktop Mode", "On Steam Deck, press the Steam button, choose Power, then Switch to Desktop.")}
-        {simple_card("2. Run Installer", "Download and open Install-Tater-Tube.desktop, then approve the prompt to run it.")}
-        {simple_card("3. Launch in Steam", "Let the installer finish, return to Gaming Mode, and open Tater Tube from the non-Steam library.")}
+        <p>Start with a ready-to-flash Raspberry Pi image, then configure your modules in Settings.</p>
       </div>
     </section>
 
@@ -1322,7 +1013,7 @@ def render_setup_page() -> str:
       <div class="split-copy">
         <span class="eyebrow">Normal update path</span>
         <h2>Existing installs update from inside Tater Tube.</h2>
-        <p>On Steam Deck, Linux, or Pi, use Settings, System, Check For Updates. The Pi updater also refreshes appliance helpers, runtime packages, RetroArch cores, Moonlight, Bluetooth support, boot splash, IR, fan control, and display setup.</p>
+        <p>On your Pi, use Settings, System, Check For Updates. The Pi updater also refreshes appliance helpers, runtime packages, RetroArch cores, Moonlight, Bluetooth support, boot splash, IR, fan control, and display setup.</p>
         {command_box("bash <(curl -fsSL https://github.com/TaterTotterson/Tater-Tube/releases/latest/download/install.sh)", "SSH update fallback")}
       </div>
       <figure class="image-panel">
@@ -1359,7 +1050,7 @@ def render_setup_page() -> str:
     """
     return page_template(
         "Retro Setup | Tater Tube",
-        "Tater Tube setup information for the Steam Deck and Linux one-click installer, Raspberry Pi images, updates, and module configuration.",
+        "Tater Tube Retro setup for Raspberry Pi images, updates, and module configuration.",
         body,
         nav_key="retro",
         depth=1,
@@ -1646,6 +1337,8 @@ def build_site_manifest() -> None:
             "index.html",
             "player/index.html",
             "server/index.html",
+            "server/guide.html",
+            "docs/index.html",
             "retro/index.html",
             "modules/index.html",
             "images/index.html",
@@ -1667,6 +1360,8 @@ def main() -> None:
     write_page(PUBLIC_ROOT / "modules" / "index.html", render_modules_page())
     write_page(PUBLIC_ROOT / "images" / "index.html", render_images_page())
     write_page(PUBLIC_ROOT / "server" / "index.html", render_server_page())
+    write_page(PUBLIC_ROOT / "server" / "guide.html", render_server_guide_page())
+    write_page(PUBLIC_ROOT / "docs" / "index.html", render_docs_page())
     write_page(PUBLIC_ROOT / "setup" / "index.html", render_setup_page())
     write_page(PUBLIC_ROOT / "api" / "index.html", render_api_page())
     write_page(PUBLIC_ROOT / "privacy" / "index.html", render_privacy_page())

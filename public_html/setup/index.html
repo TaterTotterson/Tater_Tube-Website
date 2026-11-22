@@ -3,70 +3,36 @@
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Tater Tube setup information for the Steam Deck and Linux one-click installer, Raspberry Pi images, updates, and module configuration.">
+          <meta name="description" content="Tater Tube Retro setup for Raspberry Pi images, updates, and module configuration.">
+          <meta name="theme-color" content="#17191b">
           <meta property="og:type" content="website">
           <meta property="og:title" content="Retro Setup | Tater Tube">
-          <meta property="og:description" content="Tater Tube setup information for the Steam Deck and Linux one-click installer, Raspberry Pi images, updates, and module configuration.">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/tater-tube-boot.png">
+          <meta property="og:description" content="Tater Tube Retro setup for Raspberry Pi images, updates, and module configuration.">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
           <meta name="twitter:card" content="summary_large_image">
-          <meta name="twitter:title" content="Retro Setup | Tater Tube">
-          <meta name="twitter:description" content="Tater Tube setup information for the Steam Deck and Linux one-click installer, Raspberry Pi images, updates, and module configuration.">
-          <meta name="twitter:image" content="https://tatertube.tv/assets/images/tater-tube-boot.png">
           <title>Retro Setup | Tater Tube</title>
-          <link rel="icon" type="image/png" href="../assets/images/tater-tube-logo.png">
+          <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
+          <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
-          <script src="../assets/site.js?v=31f441f3871a" defer></script>
+          <link rel="stylesheet" href="../assets/refresh.css?v=aeb2b27c4364">
+          <script src="../assets/site.js?v=a34b628ed905" defer></script>
         </head>
-        <body class="retro-page" data-page="retro">
+        <body class="retro-page redesigned-page" data-page="retro">
+          <a class="skip-link" href="#main-content">Skip to content</a>
           <header class="site-header">
-            <a class="brand" href="../index.html" aria-label="Tater Tube home">
-              <img src="../assets/images/tater-tube-logo.png" alt="Tater Tube">
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav">
-              <a class="nav-link" href="../index.html">Home</a>
-<a class="nav-link" href="../player/index.html">Player</a>
+            <a class="brand" href="../index.html" aria-label="Tater Tube home"><img src="../assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
 <a class="nav-link" href="../server/index.html">Server</a>
-<a class="nav-link is-active" href="../retro/index.html">Retro</a>
-<a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer">GitHub</a>
-            </nav>
+<a class="nav-link" href="../docs/index.html">Docs</a>
+<a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main>
-
+          <main id="main-content" tabindex="-1"><div class="docs-breadcrumb"><a href="../docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>Retro Setup</span></div>
     <section class="section">
       <div class="section-head">
         <span class="eyebrow">Tater Tube Retro</span>
         <h1>Retro Setup</h1>
-        <p>Choose the Steam Deck/Linux installer or a ready-to-flash Raspberry Pi image, then configure modules from Settings inside Tater Tube.</p>
-      </div>
-      <div class="section-head section-head-subsection">
-        <span class="eyebrow">Steam Deck &amp; Linux</span>
-        <h2>Install Tater Tube into Steam in one pass.</h2>
-        <p>On Steam Deck, switch to Desktop Mode first. Download and open <code>Install-Tater-Tube.desktop</code>, approve the execution prompt, and leave it open while the full release downloads. The installer runs without <code>sudo</code> and asks Steam to add Tater Tube to the non-Steam library.</p>
-        <div class="action-row">
-          <a class="button" href="https://github.com/TaterTotterson/Tater-Tube-Steam/releases/latest/download/Install-Tater-Tube.desktop">Download one-click installer</a>
-          <a class="button button-secondary" href="https://github.com/TaterTotterson/Tater-Tube-Steam/blob/main/INSTALL.md">Full Steam setup guide</a>
-        </div>
-      </div>
-      <div class="grid grid-3">
-        <article class="info-card">
-  <h3>1. Desktop Mode</h3>
-  <p>On Steam Deck, press the Steam button, choose Power, then Switch to Desktop.</p>
-
-</article>
-
-        <article class="info-card">
-  <h3>2. Run Installer</h3>
-  <p>Download and open Install-Tater-Tube.desktop, then approve the prompt to run it.</p>
-
-</article>
-
-        <article class="info-card">
-  <h3>3. Launch in Steam</h3>
-  <p>Let the installer finish, return to Gaming Mode, and open Tater Tube from the non-Steam library.</p>
-
-</article>
-
+        <p>Start with a ready-to-flash Raspberry Pi image, then configure your modules in Settings.</p>
       </div>
     </section>
 
@@ -117,7 +83,7 @@
       <div class="split-copy">
         <span class="eyebrow">Normal update path</span>
         <h2>Existing installs update from inside Tater Tube.</h2>
-        <p>On Steam Deck, Linux, or Pi, use Settings, System, Check For Updates. The Pi updater also refreshes appliance helpers, runtime packages, RetroArch cores, Moonlight, Bluetooth support, boot splash, IR, fan control, and display setup.</p>
+        <p>On your Pi, use Settings, System, Check For Updates. The Pi updater also refreshes appliance helpers, runtime packages, RetroArch cores, Moonlight, Bluetooth support, boot splash, IR, fan control, and display setup.</p>
         <div class="command-box">
   <div class="command-head">
     <span>SSH update fallback</span>
@@ -188,13 +154,10 @@
 
       </div>
     </section>
-
-          </main>
+    </main>
           <footer class="site-footer">
-
-          <p>Tater Tube Retro is the VCR-style way to play, with dedicated apps, appliance images, and documentation.</p>
-          <p><a href="../index.html">Explore Tater Tube Player + Server</a> · <a href="../privacy/index.html">Privacy</a> · <a href="https://github.com/TaterTotterson/Tater-Tube" target="_blank" rel="noreferrer">Retro project on GitHub</a></p>
-
+            <div class="footer-main"><div class="footer-brand"><a href="../index.html" aria-label="Tater Tube home"><img src="../assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783" loading="lazy"></a><p>Homegrown media.<br>Extra personality.</p></div><div class="footer-column"><h2>Get comfortable</h2><a href="../server/index.html">Get the server</a><a href="../player/index.html">Get the player</a><a href="../retro/index.html">Tater Tube Retro</a></div><div class="footer-column"><h2>A little guidance</h2><a href="../docs/index.html">All guides</a><a href="../server/guide.html">Server setup</a><a href="../setup/index.html">Retro setup</a></div><div class="footer-column"><h2>Say hello</h2><a href="https://github.com/TaterTotterson/Tater-Tube-Player">Player on GitHub</a><a href="https://github.com/TaterTotterson/tater-tube-server">Server on GitHub</a><a href="https://github.com/TaterTotterson/Tater-Tube-Player/issues">Ideas &amp; issues</a><a href="https://taterassistant.com">Meet Tater Assistant</a></div></div>
+            <div class="footer-bottom"><p>Your media. Your kind of TV.</p><a href="../privacy/index.html">Player privacy</a><a href="#">Back to top</a></div>
           </footer>
         </body>
         </html>

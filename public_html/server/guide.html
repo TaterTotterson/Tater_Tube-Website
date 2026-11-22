@@ -1,0 +1,410 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="description" content="Tater Tube Server setup for the native macOS app, Docker, Tube TV, local libraries, Newznab Stream, player pairing, activity, hardware transcoding, and optional AI upscaling.">
+          <meta name="theme-color" content="#17191b">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="Server setup guide | Tater Tube">
+          <meta property="og:description" content="Tater Tube Server setup for the native macOS app, Docker, Tube TV, local libraries, Newznab Stream, player pairing, activity, hardware transcoding, and optional AI upscaling.">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta name="twitter:card" content="summary_large_image">
+          <title>Server setup guide | Tater Tube</title>
+          <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
+          <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+          <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
+          <link rel="stylesheet" href="../assets/refresh.css?v=aeb2b27c4364">
+          <script src="../assets/site.js?v=a34b628ed905" defer></script>
+        </head>
+        <body class="modern-page redesigned-page" data-page="server">
+          <a class="skip-link" href="#main-content">Skip to content</a>
+          <header class="site-header">
+            <a class="brand" href="../index.html" aria-label="Tater Tube home"><img src="../assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783"></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
+<a class="nav-link is-active" href="../server/index.html" aria-current="page">Server</a>
+<a class="nav-link" href="../docs/index.html">Docs</a>
+<a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
+          </header>
+          <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Your self-hosted media foundation</span>
+        <h1>Tater Tube Server</h1>
+        <p>Bring your movies, shows, music, discovery feeds, and personal live channels into one server. Every paired Tater Tube Player gets the same library, watch progress, Tube TV lineup, and playback options.</p>
+        <div class="latest-release-panel" data-latest-release data-release-repo="TaterTotterson/tater-tube-server">
+          <div>
+            <span class="release-label">Latest server release</span>
+            <strong data-release-tag>Checking...</strong>
+            <span data-release-status>Server release information loads from GitHub.</span>
+          </div>
+          <a class="button button-secondary" href="https://github.com/TaterTotterson/tater-tube-server/releases/latest" target="_blank" rel="noreferrer" data-release-link>Open release</a>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="info-card">
+  <h3>Tube TV</h3>
+  <p>Build automatic and custom channels from local media, then tune the same scheduled lineup from every paired Tater Tube player.</p>
+  <div class="chip-row"><span class="chip">Shared Schedule</span><span class="chip">Guide</span><span class="chip">TaterText</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Stream + Local</h3>
+  <p>Use Newznab Stream for releases and Local Media for movies, series, music, resume playback, and category browsing.</p>
+  <div class="chip-row"><span class="chip">Newznab</span><span class="chip">Local Media</span><span class="chip">Music</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Pair Players</h3>
+  <p>Create short-lived PINs in the web UI, give players friendly names, and revoke or rename them later.</p>
+  <div class="chip-row"><span class="chip">PIN</span><span class="chip">Rename</span><span class="chip">Dashboard</span></div>
+</article>
+
+      </div>
+    </section>
+
+    <section class="section split-section" id="macos-server">
+      <div class="split-copy">
+        <span class="eyebrow">Native macOS app</span>
+        <h2>Run the server from your Mac's menu bar.</h2>
+        <p>On an Apple Silicon Mac with macOS 14 or newer, download the DMG, drag Tater Tube Server to Applications, and open it. The app starts the server, opens the dashboard the first time, and keeps everyday controls in its own menu bar icon—no Docker or Terminal setup required.</p>
+        <div class="chip-row">
+          <span class="chip">Apple Silicon</span>
+          <span class="chip">macOS 14+</span>
+          <span class="chip">VideoToolbox</span>
+          <span class="chip">Automatic Updates</span>
+        </div>
+        <div class="action-row">
+          <a class="button" href="https://github.com/TaterTotterson/tater-tube-server/releases/latest">Download the macOS app</a>
+          <a class="button button-secondary" href="#server-downloads">Compare install options</a>
+        </div>
+        <div class="command-box">
+  <div class="command-head">
+    <span>Persistent server data</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>~/Library/Application Support/Tater Tube Server</code></pre>
+</div>
+
+      </div>
+      <figure class="mac-server-panel">
+        <img src="../assets/images/server-mascot-modern-v6.png" alt="Tater mascot beside a home media server representing the native Tater Tube Server Mac app">
+        <figcaption>The app bundles the dashboard, FFmpeg, ffprobe, and Apple VideoToolbox hardware encoding.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section split-section" id="docker-setup">
+      <div class="split-copy">
+        <span class="eyebrow">Docker + Unraid</span>
+        <h2>Prefer a container? Start with the latest image.</h2>
+        <p>Docker remains the recommended path for Linux servers and NAS systems. The web UI runs on port 8080, and login is disabled by default so setup is quick on a trusted home network.</p>
+        <div class="command-box">
+  <div class="command-head">
+    <span>Docker pull</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>docker pull ghcr.io/tatertotterson/tater-tube-server:latest</code></pre>
+</div>
+
+        <div class="command-box">
+  <div class="command-head">
+    <span>docker-compose.yml</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>services:
+  tater-tube-server:
+    image: ghcr.io/tatertotterson/tater-tube-server:latest
+    container_name: tater-tube-server
+    ports:
+      - &quot;8080:8080&quot;
+    volumes:
+      - /mnt/user/appdata/tater-tube-server/config:/config
+      - /mnt/user/media/movies:/media/movies:ro
+      - /mnt/user/media/tv:/media/tv:ro
+    restart: unless-stopped</code></pre>
+</div>
+
+        <div class="action-row">
+          <a class="button button-secondary" href="#hardware-acceleration">Configure GPU access</a>
+        </div>
+      </div>
+      <figure class="image-panel">
+        <img src="../assets/images/tater-tube-logo.png" alt="Tater Tube logo">
+        <figcaption>Open <code>http://SERVER-IP:8080</code> after the container starts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section split-section">
+      <div class="split-copy">
+        <span class="eyebrow">Tube TV</span>
+        <h2>A shared, scheduled channel lineup built from your library.</h2>
+        <p>The server plans the timeline ahead so every paired player sees the same program or commercial at the same moment. Automatic channels use library metadata for genres, decades, movies, and series; custom channels can include movies, entire series, seasons, or individual episodes and can claim a specific VCR-style channel number.</p>
+        <div class="chip-row">
+          <span class="chip">Automatic channels</span>
+          <span class="chip">Editable custom channels</span>
+          <span class="chip">Assigned channel numbers</span>
+          <span class="chip">Shared timeline</span>
+        </div>
+      </div>
+      <figure class="image-panel">
+        <img src="../assets/images/usenet.png" alt="Tater mascot for The Tube">
+        <figcaption>Tube TV appears above Stream and Local when enabled on the server.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Station details</span>
+        <h2>Commercial breaks, channel logos, a guide, and TaterText are part of the schedule.</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="info-card">
+  <h3>Commercial Library</h3>
+  <p>Upload local commercial videos into server categories. Tube TV selects only enabled categories, avoids repeats until the pool is exhausted, and keeps logos off during breaks.</p>
+  <div class="chip-row"><span class="chip">Local Uploads</span><span class="chip">Categories</span><span class="chip">No Repeat</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Channel Logos</h3>
+  <p>Choose a logo and its screen corner for each custom channel. Automatic channels can select fitting station marks from the bundled TV logo catalog.</p>
+  <div class="chip-row"><span class="chip">Watermark</span><span class="chip">Four Corners</span><span class="chip">Per Channel</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Guide + TaterText</h3>
+  <p>Channel 999 is a time-synced scrolling guide. High channel pages provide authentic blocky TaterText screens for status, now playing, server information, and controls.</p>
+  <div class="chip-row"><span class="chip">CH 999</span><span class="chip">Pages 100-888</span><span class="chip">VCR Style</span></div>
+</article>
+
+      </div>
+    </section>
+
+    <section class="section" id="server-downloads">
+      <div class="section-head">
+        <span class="eyebrow">Downloads</span>
+        <h2>Choose the native Mac app or Docker.</h2>
+        <p>Both editions run the same Tater Tube Server and dashboard. Pick the DMG for a guided Mac experience or the multi-architecture container for Linux, Unraid, and other NAS systems.</p>
+      </div>
+      <div class="grid download-grid">
+        <article class="download-card">
+          <div>
+            <span class="eyebrow">Recommended on Mac</span>
+            <h3>macOS App</h3>
+            <p>A signed and notarized menu-bar app with the server, FFmpeg, VideoToolbox hardware encoding, and built-in updates included.</p>
+            <div class="chip-row"><span class="chip">Apple Silicon</span><span class="chip">macOS 14+</span><span class="chip">DMG</span></div>
+          </div>
+          <div class="release-actions">
+            <a class="button" href="https://github.com/TaterTotterson/tater-tube-server/releases/latest" target="_blank" rel="noreferrer">Download from latest release</a>
+            <a class="button button-secondary" href="#macos-server">Setup details</a>
+          </div>
+        </article>
+        <article class="download-card">
+          <div>
+            <span class="eyebrow">Linux + NAS</span>
+            <h3>Docker Image</h3>
+            <p>Multi-architecture container image for amd64 and arm64 hosts.</p>
+            <div class="chip-row"><span class="chip">Docker</span><span class="chip">amd64</span><span class="chip">arm64</span></div>
+          </div>
+          <div class="command-box">
+  <div class="command-head">
+    <span>Pull latest</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>docker pull ghcr.io/tatertotterson/tater-tube-server:latest</code></pre>
+</div>
+
+          <div class="release-actions">
+            <a class="button" href="https://github.com/users/TaterTotterson/packages/container/package/tater-tube-server" target="_blank" rel="noreferrer">Open package</a>
+          </div>
+        </article>
+        <article class="download-card">
+          <div>
+            <span class="eyebrow">Persistent data</span>
+            <h3>Your Server Data Stays Put</h3>
+            <p>Settings, player tokens, metadata, playback history, Tube TV schedules, commercial uploads, and working cache remain outside the app or container.</p>
+            <dl class="download-meta">
+              <div><dt>macOS</dt><dd><code>~/Library/Application Support/Tater Tube Server</code></dd></div>
+              <div><dt>Docker</dt><dd>Map a host folder to <code>/config</code></dd></div>
+            </dl>
+          </div>
+          <div class="release-actions">
+            <a class="button button-secondary" href="https://github.com/TaterTotterson/tater-tube-server" target="_blank" rel="noreferrer">Server GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Local Media</span>
+        <h2>Add your media folders, then scan from the dashboard.</h2>
+        <p>On macOS, add native paths such as <code>/Users/you/Movies</code>. With Docker, mount host folders into the container and use paths like <code>/media/movies</code>. Scanned metadata powers library browsing, Continue Watching, Tape Deck music, automatic channels, and the custom channel builder.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="info-card">
+  <h3>Movies</h3>
+  <p>Scans titles, dates, genres, duration, and artwork into a browsable movie library.</p>
+  <div class="chip-row"><span class="chip">Movies</span><span class="chip">Metadata</span><span class="chip">Resume</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>TV Shows</h3>
+  <p>Browses by series, season, and episode while tracking the next episode and current resume point.</p>
+  <div class="chip-row"><span class="chip">Series</span><span class="chip">Seasons</span><span class="chip">Continue Watching</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Music + Folders</h3>
+  <p>Provides server albums to Tape Deck and can also preserve a source folder&#x27;s directory structure.</p>
+  <div class="chip-row"><span class="chip">Music</span><span class="chip">Tape Deck</span><span class="chip">Folders</span></div>
+</article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Dashboard + Activity</span>
+        <h2>See what every player is doing.</h2>
+        <p>The dashboard shows paired players and active streams. Activity keeps playback history for Tube TV, Stream, and Local with the player name, media title, time, duration, progress, and direct, software, or hardware-transcode details.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="info-card">
+  <h3>Named Players</h3>
+  <p>Name each paired box for its room, then rename or revoke it from the server.</p>
+  <div class="chip-row"><span class="chip">PIN Pairing</span><span class="chip">Friendly Names</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Active Streams</h3>
+  <p>See what is playing now, current progress, throughput, selected profile, and acceleration engine.</p>
+  <div class="chip-row"><span class="chip">Now Playing</span><span class="chip">Live Stats</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>Playback Activity</h3>
+  <p>Review completed and interrupted local, Tube TV, and Newznab playback in one VCR-themed history view.</p>
+  <div class="chip-row"><span class="chip">History</span><span class="chip">Player</span><span class="chip">HW Engine</span></div>
+</article>
+
+      </div>
+    </section>
+
+    <section class="section hardware-setup-section" id="hardware-acceleration">
+      <div class="section-head">
+        <span class="eyebrow">Hardware acceleration</span>
+        <h2>Give Docker the GPU access it needs.</h2>
+        <p>Direct-play titles do not need transcoding, but incompatible media, Tube TV, and AI processing depend on the server seeing the correct hardware. Recreate the container after changing these settings.</p>
+      </div>
+      <div class="grid grid-2 hardware-platform-grid">
+        <article class="hardware-platform-card">
+          <span class="platform-badge is-first">NVIDIA</span>
+          <h3>NVENC plus local AI processing</h3>
+          <p>Install the NVIDIA driver and Container Toolkit on the host—or the NVIDIA Driver plugin on Unraid—then expose the GPU and its complete video and graphics capabilities.</p>
+          <div class="command-box">
+  <div class="command-head">
+    <span>Docker Compose</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>services:
+  tater-tube-server:
+    image: ghcr.io/tatertotterson/tater-tube-server:latest
+    gpus: all
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: all
+    volumes:
+      - /path/to/tater-tube-server/config:/config</code></pre>
+</div>
+
+          <div class="hardware-platform-notes">
+            <p><strong>Unraid:</strong> set <b>Extra Parameters</b> to <code>--gpus all</code> and add <code>NVIDIA_DRIVER_CAPABILITIES=all</code> as a variable.</p>
+            <p><code>--runtime=nvidia</code> is optional compatibility support for older setups; current NVIDIA Container Toolkit installations normally need only <code>--gpus all</code>.</p>
+            <p>The image automatically selects NVIDIA's headless EGL Vulkan path when the injected GLX path cannot initialize AI processing.</p>
+          </div>
+        </article>
+        <article class="hardware-platform-card">
+          <span class="platform-badge">Intel + AMD</span>
+          <h3>Quick Sync, VAAPI, and Vulkan</h3>
+          <p>Expose the host's DRM devices so the server can reach Intel or AMD hardware encoding and compatible Vulkan processing paths.</p>
+          <div class="command-box">
+  <div class="command-head">
+    <span>Docker Compose</span>
+    <button type="button" data-copy-code>Copy</button>
+  </div>
+  <pre><code>services:
+  tater-tube-server:
+    image: ghcr.io/tatertotterson/tater-tube-server:latest
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /path/to/tater-tube-server/config:/config</code></pre>
+</div>
+
+          <div class="hardware-platform-notes">
+            <p><strong>Unraid:</strong> add a Device with <code>/dev/dri</code> as both the host and container path.</p>
+            <p>Leave Hardware Device blank unless a specific render node such as <code>/dev/dri/renderD129</code> is required.</p>
+          </div>
+        </article>
+      </div>
+      <div class="grid grid-3 hardware-step-grid">
+        <article class="info-card">
+  <h3>1. Recreate</h3>
+  <p>Apply the updated Compose or Unraid settings by recreating the container, not only restarting the old one.</p>
+  <div class="chip-row"><span class="chip">Container</span><span class="chip">GPU Access</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>2. Detect Transcoding</h3>
+  <p>Open Hardware Transcoding, run Auto Detect, confirm the encoder says Ready, and save the selection.</p>
+  <div class="chip-row"><span class="chip">NVENC</span><span class="chip">VAAPI</span><span class="chip">QSV</span></div>
+</article>
+
+        <article class="info-card">
+  <h3>3. Detect Upscaling</h3>
+  <p>Open Upscaling and run Auto Detect separately to test Standard scaling, Vulkan, and every bundled AI model.</p>
+  <div class="chip-row"><span class="chip">Vulkan</span><span class="chip">AI Models</span><span class="chip">Fallbacks</span></div>
+</article>
+
+      </div>
+    </section>
+
+    <section class="section ai-upscaling-section" id="ai-upscaling">
+      <div class="ai-upscaling-copy">
+        <span class="eyebrow">Experimental · Local processing</span>
+        <h2>Give lower-resolution video a sharper path to the big screen.</h2>
+        <p>When the connected TV has more pixels than the source, Tater Tube Server can enhance compatible video with optional GPU-accelerated AI upscaling. Everything runs on your server, so paired players benefit without an app update or sending your media anywhere else.</p>
+        <div class="chip-row">
+          <span class="chip">Runs locally</span>
+          <span class="chip">Auto Detect</span>
+          <span class="chip">Movies + animation</span>
+          <span class="chip">Safe fallbacks</span>
+        </div>
+        <div class="ai-upscaling-flow" aria-label="AI upscaling process">
+          <div>
+            <strong><span>01</span> Check</strong>
+            <p>Auto Detect tests Standard scaling, the GPU path, and every bundled AI model.</p>
+          </div>
+          <div>
+            <strong><span>02</span> Match</strong>
+            <p>Choose FSRCNNX for general video or Anime4K and ArtCNN for animated detail.</p>
+          </div>
+          <div>
+            <strong><span>03</span> Keep playing</strong>
+            <p>If AI is unavailable, the server steps down through compatible models to Standard.</p>
+          </div>
+        </div>
+        <p class="ai-upscaling-note"><strong>Built for choice, not guesswork.</strong> AI upscaling is optional and experimental. Compatibility and real-time speed depend on the GPU, drivers, source resolution, and current server load.</p>
+      </div>
+      <figure class="ai-upscaling-panel">
+        <img src="../assets/images/ai-upscaling-mascot.webp" alt="Tater mascot transforming a blocky low-resolution video into a crisp high-resolution picture with local AI processing">
+        <figcaption>Compatible SDR video can be enhanced locally at up to 2× while automatic fallbacks protect playback.</figcaption>
+      </figure>
+    </section>
+    </main>
+          <footer class="site-footer">
+            <div class="footer-main"><div class="footer-brand"><a href="../index.html" aria-label="Tater Tube home"><img src="../assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783" loading="lazy"></a><p>Homegrown media.<br>Extra personality.</p></div><div class="footer-column"><h2>Get comfortable</h2><a href="../server/index.html">Get the server</a><a href="../player/index.html">Get the player</a><a href="../retro/index.html">Tater Tube Retro</a></div><div class="footer-column"><h2>A little guidance</h2><a href="../docs/index.html">All guides</a><a href="../server/guide.html">Server setup</a><a href="../setup/index.html">Retro setup</a></div><div class="footer-column"><h2>Say hello</h2><a href="https://github.com/TaterTotterson/Tater-Tube-Player">Player on GitHub</a><a href="https://github.com/TaterTotterson/tater-tube-server">Server on GitHub</a><a href="https://github.com/TaterTotterson/Tater-Tube-Player/issues">Ideas &amp; issues</a><a href="https://taterassistant.com">Meet Tater Assistant</a></div></div>
+            <div class="footer-bottom"><p>Your media. Your kind of TV.</p><a href="../privacy/index.html">Player privacy</a><a href="#">Back to top</a></div>
+          </footer>
+        </body>
+        </html>
