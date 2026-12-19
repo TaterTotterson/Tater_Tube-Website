@@ -10,6 +10,7 @@ import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 
+from retro_content import handheld_picker, render_retro_body, retro_navigation
 from site_content import icon, render_home_body, render_player_body, render_server_body, render_docs_body
 
 
@@ -21,8 +22,9 @@ IMAGE_DIR = ASSET_DIR / "images"
 DOC_CONTENT_DIR = WEBSITE_DIR / "docs" / "content"
 SOURCE_DOC_DIR = WEBSITE_DIR / "docs" / "source"
 SOURCE_CACHE_DIR = WEBSITE_DIR / ".cache" / "tater-tube-source"
-GITHUB_REPO = "https://github.com/TaterTotterson/Tater-Tube"
+GITHUB_REPO = "https://github.com/TaterTotterson/Tater-Tube-Retro"
 LATEST_RELEASE = f"{GITHUB_REPO}/releases/latest"
+RETRO_GUIDE = f"{GITHUB_REPO}/blob/main"
 APPLE_TV_APP_STORE = "https://apps.apple.com/us/app/tater-tube-player/id6811687667"
 GOOGLE_TV_GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.tatertotterson.tatertubeplayer"
 SERVER_GITHUB_REPO = "https://github.com/TaterTotterson/tater-tube-server"
@@ -34,6 +36,7 @@ GITHUB_ORG = "https://github.com/TaterTotterson"
 NAV_ITEMS = [
     ("player", "Player", "player/index.html"),
     ("server", "Server", "server/index.html"),
+    ("retro", "Retro", "retro/index.html"),
     ("docs", "Docs", "docs/index.html"),
 ]
 
@@ -47,8 +50,8 @@ MODULES = [
     {
         "title": "The Tube",
         "image": "usenet.png",
-        "text": "Connect to Tater Tube Server for Tube TV channels, Discovery, local movie and TV libraries, music, resume history, and server-side transcoding.",
-        "chips": ["Tube TV", "Discovery + Local", "Server"],
+        "text": "Browse your movies and shows, continue where you left off, or tune into your server’s shared Tube TV channels.",
+        "chips": ["Movies & TV", "Tube TV", "Continue Watching"],
     },
     {
         "title": "Over The Air",
@@ -57,40 +60,28 @@ MODULES = [
         "chips": ["HDHomeRun", "Live TV", "Old-TV OSD"],
     },
     {
-        "title": "Video on Demand",
-        "image": "video-on-demand.png",
-        "text": "Browse Emby, Jellyfin, or Plex libraries from a VCR-style interface with resume playback, TV Mode, editable custom channels, no-repeat local commercials, and optional mid-roll breaks.",
-        "chips": ["Emby/Jellyfin", "Mid-Roll", "Custom Channels"],
-    },
-    {
         "title": "Public Access",
         "image": "public-access.png",
-        "text": "Save public YouTube playlists, browse videos from the couch, and run TV Mode with shuffled playlist channels and no-repeat local commercial categories.",
-        "chips": ["YouTube Playlists", "yt-dlp", "Commercials"],
+        "text": "Add YouTube playlists in Tater Tube Server or choose one from Playlist Shop. Open a video or use TV Mode for shuffled playlist channels.",
+        "chips": ["YouTube playlists", "Playlist Shop", "TV Mode"],
     },
     {
         "title": "Tape Deck",
         "image": "tape-deck.png",
-        "text": "A cassette-deck music player for Tater Tube Server, Emby/Jellyfin, or Plex albums, complete with album-as-tape browsing, audio-reactive VU visuals, and tape-style fast-forward.",
-        "chips": ["Server Music", "Albums", "VU Meter"],
+        "text": "Play albums from your server with the Mixtape player, live visuals, a queue, shuffle, and repeat. Supported handhelds can pulse their lights with music.",
+        "chips": ["Server music", "Mixtape", "Audio visualizer"],
     },
     {
         "title": "Game Center",
         "image": "game-center.png",
-        "text": "Browse RetroNAS/MiSTer ROM shares and launch supported systems straight into RetroArch without exposing the RetroArch menu.",
-        "chips": ["RetroNAS", "RetroArch", "Controllers"],
+        "text": "Browse games from your server, launch emulators or supported native ports, customize controls, and sync compatible saves.",
+        "chips": ["ROM library", "RetroArch", "Save sync"],
     },
     {
         "title": "PC Link",
         "image": "pc-link.png",
-        "text": "Pair with Sunshine through Moonlight, list host apps, and stream a stable Pi profile from a PC or Mac into the Tater Tube appliance.",
+        "text": "Pair with a computer running Sunshine through Moonlight and stream its games and apps to Retro.",
         "chips": ["Sunshine", "Moonlight", "Game Streaming"],
-    },
-    {
-        "title": "Local Files",
-        "image": "local-files.png",
-        "text": "Browse local folders on the Pi and play common video files or playlists with loop and shuffle options.",
-        "chips": ["Local Video", "M3U", "Shuffle"],
     },
 ]
 
@@ -146,11 +137,11 @@ def page_base(depth: int) -> str:
     return "../" * depth
 
 
-def nav_html(base: str, active: str) -> str:
+def nav_html(base: str, active: str, *, retro_home: bool = False) -> str:
     links = []
     for key, label, href in NAV_ITEMS:
         class_name = "nav-link is-active" if key == active else "nav-link"
-        current = ' aria-current="page"' if key == active else ''
+        current = ' aria-current="page"' if key == active and (key != "retro" or retro_home) else ''
         links.append(f'<a class="{class_name}" href="{base}{href}"{current}>{escape(label)}</a>')
     links.append(
         f'<a class="nav-link nav-link-github" href="{GITHUB_ORG}" target="_blank" rel="noreferrer">{icon("github")}GitHub</a>'
@@ -166,12 +157,25 @@ def page_template(
     nav_key: str,
     depth: int = 0,
     theme: str = "retro",
+    retro_section: str | None = None,
 ) -> str:
     base = page_base(depth)
     css_version = asset_version("site.css")
     refresh_version = asset_version("refresh.css")
     js_version = asset_version("site.js")
-    breadcrumb = "" if nav_key in {"home", "player", "server", "docs"} else f'<div class="docs-breadcrumb"><a href="{base}docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>{escape(title.split("|")[0].strip())}</span></div>'
+    retro_home = nav_key == "retro" and title.startswith("Tater Tube Retro |")
+    is_retro = theme == "retro"
+    style = f'<link rel="stylesheet" href="{base}assets/retro.css?v={asset_version("retro.css")}">' if is_retro else ""
+    social_image = "retro/boot.webp" if is_retro else "og-modern.png"
+    theme_color = "#15101a" if is_retro else "#17191b"
+    section_nav = retro_navigation(retro_section) if retro_section is not None else ""
+    breadcrumb = ""
+    if not retro_home and nav_key not in {"home", "player", "server", "docs"}:
+        breadcrumb_href, breadcrumb_name = ("retro/index.html", "Tater Tube Retro") if is_retro else ("docs/index.html", "Tater Tube docs")
+        breadcrumb = (
+            f'<div class="docs-breadcrumb"><a href="{base}{breadcrumb_href}">{breadcrumb_name}</a>'
+            f'<span aria-hidden="true">/</span><span>{escape(title.split("|")[0].strip())}</span></div>'
+        )
     return textwrap.dedent(f"""\
         <!DOCTYPE html>
         <html lang="en">
@@ -179,17 +183,17 @@ def page_template(
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <meta name="description" content="{escape(description)}">
-          <meta name="theme-color" content="#17191b">
+          <meta name="theme-color" content="{theme_color}">
           <meta property="og:type" content="website">
           <meta property="og:title" content="{escape(title)}">
           <meta property="og:description" content="{escape(description)}">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/{social_image}">
           <meta name="twitter:card" content="summary_large_image">
           <title>{escape(title)}</title>
           <link rel="icon" type="image/png" href="{base}assets/images/player-mascot.png">
           <link rel="preload" href="{base}assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="{base}assets/site.css?v={css_version}">
-          <link rel="stylesheet" href="{base}assets/refresh.css?v={refresh_version}">
+          <link rel="stylesheet" href="{base}assets/refresh.css?v={refresh_version}">{style}
           <script src="{base}assets/site.js?v={js_version}" defer></script>
         </head>
         <body class="{escape(theme)}-page redesigned-page" data-page="{escape(nav_key)}">
@@ -197,9 +201,9 @@ def page_template(
           <header class="site-header">
             <a class="brand" href="{base}index.html" aria-label="Tater Tube home"><img src="{base}assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783"></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
-            <nav class="site-nav" id="site-nav" aria-label="Main navigation">{nav_html(base, nav_key)}</nav>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">{nav_html(base, nav_key, retro_home=retro_home)}</nav>
           </header>
-          <main id="main-content" tabindex="-1">{breadcrumb}{body}</main>
+          <main id="main-content" tabindex="-1">{section_nav}{breadcrumb}{body}</main>
           <footer class="site-footer">
             <div class="footer-main"><div class="footer-brand"><a href="{base}index.html" aria-label="Tater Tube home"><img src="{base}assets/images/tater-tube-logo-modern.png" alt="Tater Tube" width="1413" height="783" loading="lazy"></a><p>Homegrown media.<br>Extra personality.</p></div><div class="footer-column"><h2>Get comfortable</h2><a href="{base}server/index.html">Get the server</a><a href="{base}player/index.html">Get the player</a><a href="{base}retro/index.html">Tater Tube Retro</a></div><div class="footer-column"><h2>A little guidance</h2><a href="{base}docs/index.html">All guides</a><a href="{base}server/guide.html">Server setup</a><a href="{base}setup/index.html">Retro setup</a></div><div class="footer-column"><h2>Say hello</h2><a href="{PLAYER_GITHUB_REPO}">Player on GitHub</a><a href="{SERVER_GITHUB_REPO}">Server on GitHub</a><a href="{PLAYER_SUPPORT}">Ideas &amp; issues</a><a href="https://taterassistant.com">Meet Tater Assistant</a></div></div>
             <div class="footer-bottom"><p>Your media. Your kind of TV.</p><a href="{base}privacy/index.html">Player privacy</a><a href="#">Back to top</a></div>
@@ -468,106 +472,10 @@ def render_privacy_page() -> str:
 
 
 def render_retro_page() -> str:
-    cards = "\n".join(
-        [
-            simple_card(
-                "Your favorite CRT",
-                "Turn a Raspberry Pi 4 and a composite CRT into a dedicated VCR-style media box.",
-                ["Pi 4", "NTSC + PAL", "Composite"],
-            ),
-            simple_card(
-                "Raspberry Pi Appliance",
-                "Flash the Pi 4 CRT image or Pi 5 HDMI image to an SD card and boot directly into the VCR-style interface.",
-                ["Pi 4 CRT", "Pi 5 HDMI", "Ready-to-flash"],
-            ),
-            simple_card(
-                "Tater Tube Server",
-                "Run the native macOS app or Docker server for shared Tube TV channels, Discovery, local libraries, player pairing, playback history, and optional transcoding.",
-                ["Tube TV", "Mac + Docker", "Transcoding"],
-            ),
-        ]
-    )
-    featured = "\n".join(module_card(module, "../") for module in MODULES[:4])
-    body = f"""
-    <section class="hero">
-      <img class="hero-bg" src="../assets/images/tater-tube-boot.png" alt="" aria-hidden="true">
-      <div class="hero-copy">
-        <span class="eyebrow">The VCR-style 240-MP interface</span>
-        <h1>Tater Tube Retro</h1>
-        <p>A VCR-style frontend for CRT or HDMI Raspberry Pi builds, led by The Tube: shared server-built TV channels, local libraries, and Discovery alongside Video on Demand, OTA, Public Access, Tape Deck, Game Center, PC Link, and local files.</p>
-        <div class="hero-actions">
-          {action_link("Retro downloads", "../images/index.html")}
-          {action_link("Setup guide", "../setup/index.html", secondary=True)}
-          {action_link("View modules", "../modules/index.html", secondary=True)}
-        </div>
-        <div class="hero-facts" aria-label="Tater Tube highlights">
-          <span>Raspberry Pi appliance</span>
-          <span>Pi 4 CRT composite</span>
-          <span>Pi 5 HDMI auto</span>
-        </div>
-      </div>
-    </section>
-
-    <nav class="retro-subnav" aria-label="Tater Tube Retro sections">
-      <a href="../modules/index.html">Modules</a>
-      <a href="../images/index.html">Downloads</a>
-      <a href="../setup/index.html">Setup</a>
-      <a href="../api/index.html">API</a>
-      <a href="../wiki/index.html">Docs</a>
-    </nav>
-
-    <section class="section split-section">
-      <div class="split-copy">
-        <span class="eyebrow">The Tube + Tube TV</span>
-        <h2>Build the station once, then tune it from every Tater Tube box.</h2>
-        <p>Tater Tube Server scans local movies, series, and music; builds a shared TV schedule; and serves the same channel timeline to every paired player. Automatic genre and decade channels sit beside custom channels made from movies, series, seasons, or individual episodes.</p>
-        <div class="chip-row">
-          {chip("Shared schedule")}
-          {chip("Custom channels")}
-          {chip("Commercial breaks")}
-          {chip("Channel logos")}
-          {chip("TaterText")}
-          {chip("Guide CH 999")}
-        </div>
-        <div class="action-row">
-          {action_link("Explore Tater Tube Server", "../server/index.html")}
-        </div>
-      </div>
-      <figure class="image-panel">
-        <img src="../assets/images/usenet.png" alt="Tater mascot for The Tube">
-        <figcaption>The Tube is the first module in the Tater Tube menu.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">What it is</span>
-        <h2>A small media station that feels like an old TV.</h2>
-        <p>Tater Tube turns a Raspberry Pi into a focused appliance. It hides the desktop, starts the app at boot, supports remotes and controllers, and keeps the interface tuned for repeat couch use.</p>
-      </div>
-      <div class="grid grid-3">
-        {cards}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">Modules</span>
-        <h2>Everything lives behind the same VCR-style menu.</h2>
-        <p>Each module is designed to launch cleanly from the main menu and return without showing the Linux desktop. Web Setup handles long-form configuration from a phone or computer.</p>
-      </div>
-      <div class="grid module-grid">
-        {featured}
-      </div>
-      <div class="action-row">
-        {action_link("See every module", "../modules/index.html")}
-      </div>
-    </section>
-    """
     return page_template(
-        "Tater Tube Retro | VCR-style media frontend",
-        "Tater Tube is a VCR-style media frontend for Raspberry Pi CRT composite and Pi 5 HDMI builds.",
-        body,
+        "Tater Tube Retro | Watch, listen and play",
+        "A pixel-art player for your movies, Tube TV channels, music and classic games on Raspberry Pi, handhelds, Steam Deck and Linux.",
+        render_retro_body(),
         nav_key="retro",
         depth=1,
     )
@@ -578,9 +486,8 @@ def render_modules_page() -> str:
     body = f"""
     <section class="section">
       <div class="section-head">
-        <span class="eyebrow">Tater Tube Retro</span>
-        <h1>Retro Modules</h1>
-        <p>Tater Tube keeps media, games, PC streaming, and local playback in separate focused modules. The main menu can show a matching Tater mascot for each one.</p>
+        <h1>Retro modules</h1>
+        <p>Choose a section from the home screen. One server pairing brings your movies, shows, music, games and YouTube playlists together. Over The Air and PC Link connect directly to your tuner and computer.</p>
       </div>
       <div class="grid module-grid">
         {cards}
@@ -588,109 +495,95 @@ def render_modules_page() -> str:
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">TV Mode</span>
-        <h2>Three ways to turn a library into channels.</h2>
-        <p>Each TV Mode keeps the same channel-up, channel-down, VCR overlay, and commercial-break feel while using the source that best fits the module.</p>
-      </div>
+      <div class="section-head"><h2>Find something to watch or play</h2></div>
       <div class="grid grid-3">
-        {simple_card("Tube TV", "Tater Tube Server plans one shared timeline for every paired player. It creates category channels, honors custom channel numbers, inserts server-hosted commercials, and keeps every box tuned to the same point in the schedule.", ["Server Scheduled", "Shared Channels", "Guide CH 999"])}
-        {simple_card("VoD TV Mode", "Turn Plex, Emby, or Jellyfin movies and series into automatic or custom channels. Playback stays local to that Tater Tube box and supports selected commercial categories and optional mid-rolls.", ["Plex/Emby/Jellyfin", "Custom Channels", "Mid-Roll"])}
-        {simple_card("Public Access TV Mode", "Turn saved YouTube playlists into shuffled public-access channels and mix in selected local commercial categories between videos.", ["YouTube", "Playlist Channels", "Commercials"])}
+        {simple_card("Tube TV", "Tune into a shared schedule from Tater Tube Server. Surf channels with Up and Down, open TaterText on channel 100, or tune to channel 999 for the scrolling Tater Guide.")}
+        {simple_card("Public Access TV Mode", "Turn playlists shared by the server into shuffled channels. Add playlists under Library → YouTube in the server dashboard.")}
+        {simple_card("Tater’s Picks", "With optional Tater Tube Core, get Watch and Play suggestions based on viewing and play history. Press X to hear the current suggestion.")}
       </div>
     </section>
-
-    <section class="section flow-section">
-      <div class="section-head">
-        <span class="eyebrow">Tube TV dial</span>
-        <h2>A complete little cable system inside The Tube.</h2>
-        <p>Custom channel 01 appears only when it is explicitly created. Automatic channels begin at 02, TaterText occupies the high channel pages, and the continuously scrolling Tater Guide lives on channel 999.</p>
+    <section class="section">
+      <div class="section-head"><h2>Set up your controller</h2>
+        <p>Test and remap controls under Settings → Gamepad → Controller Setup. In Game Center, select a system or game and press the button beside Controls to change how the D-pad and stick work.</p>
       </div>
-      <div class="flow-strip">
-        <div><strong>CH 01</strong><span>Optional custom channel</span></div>
-        <div><strong>CH 02+</strong><span>Custom + automatic channels</span></div>
-        <div><strong>100-888</strong><span>TaterText pages</span></div>
-        <div><strong>CH 999</strong><span>Scrolling Tater Guide</span></div>
-      </div>
-    </section>
-
-    <section class="section split-section">
-      <div class="split-copy">
-        <span class="eyebrow">Shared controls</span>
-        <h2>Remote, controller, keyboard, and API control use one app shell.</h2>
-        <p>The Pi image includes Argon IR defaults, Bluetooth controller pairing, a controller mapper, media keys, mpv OSD overlays, and a local HTTP API for companion apps.</p>
-        <div class="chip-row">
-          {chip("Argon IR")}
-          {chip("Bluetooth gamepads")}
-          {chip("USB controllers")}
-          {chip("HTTP API")}
-        </div>
-      </div>
-      <figure class="image-panel">
-        <img src="../assets/images/game-center.png" alt="Tater mascot holding a game controller">
-        <figcaption>Controllers can navigate Tater Tube and map into RetroArch cores.</figcaption>
-      </figure>
+      <a class="text-link" href="{RETRO_GUIDE}/README.md#everyday-controls">See the controls guide</a>
     </section>
     """
     return page_template(
-        "Retro Modules | Tater Tube",
-        "Overview of The Tube, Tube TV, VOD, OTA, Public Access, Tape Deck, Game Center, PC Link, and Local Files.",
+        "Retro modules | Tater Tube",
+        "Explore the current Tater Tube Retro modules for movies, television, music, games, YouTube, and PC streaming.",
         body,
         nav_key="retro",
         depth=1,
+        retro_section="modules",
     )
 
 
 def render_images_page() -> str:
     cards = "\n".join(image_download_card(image) for image in IMAGE_DOWNLOADS)
+    handhelds = handheld_picker(LATEST_RELEASE, f"{RETRO_GUIDE}/HANDHELDS.md#install-and-update")
     body = f"""
     <section class="section">
       <div class="section-head">
-        <span class="eyebrow">Tater Tube Retro</span>
-        <h1>Retro Downloads</h1>
-        <p>Choose the ready-to-flash Raspberry Pi image that matches your display.</p>
+        <h1>Get Tater Tube Retro</h1>
+        <p>Choose a ready-to-flash image for a Raspberry Pi or handheld, or install Retro on Steam Deck or an x86-64 Linux PC.</p>
+      </div>
+      <div class="latest-release-panel" data-latest-release>
+        <div>
+          <span class="release-label">Latest published Retro release</span>
+          <strong data-release-tag>GitHub releases</strong>
+          <span data-release-status>Download links update when the release is published.</span>
+        </div>
+        <a class="button button-secondary" href="{LATEST_RELEASE}" data-release-link>Open release &amp; notes</a>
       </div>
     </section>
 
     <section class="section" id="pi-images">
       <div class="section-head">
-        <span class="eyebrow">Raspberry Pi edition</span>
-        <h2>Ready-to-flash Pi images</h2>
-        <p>Pick the image for your display, flash it to an SD card, and boot the Pi. Tater Tube starts automatically.</p>
-        <div class="latest-release-panel" data-latest-release>
-          <div>
-            <span class="release-label">Latest Pi release</span>
-            <strong data-release-tag>Checking...</strong>
-            <span data-release-status>Direct image links load from GitHub.</span>
-          </div>
-          <a class="button button-secondary" href="{LATEST_RELEASE}" target="_blank" rel="noreferrer" data-release-link>Open Pi release</a>
-        </div>
+        <h2>Raspberry Pi</h2>
+        <p>Choose the image for your display. Back up the SD card before writing it with Raspberry Pi Imager or balenaEtcher.</p>
       </div>
-      <div class="grid download-grid">
-        {cards}
-      </div>
+      <div class="grid download-grid">{cards}</div>
     </section>
 
-    <section class="section flow-section">
+    <section class="section" id="handhelds">
       <div class="section-head">
-        <span class="eyebrow">Pi display profiles</span>
-        <h2>The Pi image controls the video output.</h2>
+        <h2>Anbernic and TrimUI handhelds</h2>
+        <p>Choose the exact model. On handhelds with two card slots, boot the image from TF1/INT. On the first boot, Retro prepares the card and restarts.</p>
       </div>
-      <div class="flow-strip">
-        <div><strong>CRT NTSC</strong><span>Pi 4 composite image</span></div>
-        <div><strong>CRT PAL</strong><span>Pi 4 composite image</span></div>
-        <div><strong>HDMI</strong><span>Pi 5 auto image</span></div>
-        <div><strong>Update</strong><span>Built-in updater later</span></div>
-        <div><strong>Recover</strong><span>SSH enabled by default</span></div>
+      {handhelds}
+    </section>
+
+    <section class="section" id="steam-linux">
+      <div class="section-head">
+        <h2>Steam Deck and Linux</h2>
+        <p>Keep at least 4 GB free for installation. On Steam Deck, switch to Desktop Mode first.</p>
       </div>
+      <div class="retro-device-grid retro-installers">
+        <article class="retro-download-panel">
+          <h3>Steam Deck</h3>
+          <p>Download and open <code>Install-Tater-Tube.desktop</code>. Then find Tater Tube in Library → Non-Steam in Gaming Mode.</p>
+          <a class="button" href="{LATEST_RELEASE}/download/Install-Tater-Tube.desktop">Download Steam Deck installer</a>
+        </article>
+        <article class="retro-download-panel">
+          <h3>Linux PC (x86-64)</h3>
+          <p>Download the shell installer and run it in your regular account. Add <code>--no-add-to-steam</code> for an applications-menu entry.</p>
+          <a class="button" href="{LATEST_RELEASE}/download/install-steam-deck.sh">Download Linux installer</a>
+        </article>
+      </div>
+      <p><a class="text-link" href="{RETRO_GUIDE}/docs/STEAM-DECK-INSTALL.md">Steam Deck and Linux installation guide</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Already installed?</h2>
+      <p>Open Settings → System → Check For Updates. Read the <a href="{RETRO_GUIDE}/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
+      {action_link("Go to setup", "../setup/index.html")}
     </section>
     """
     return page_template(
         "Retro Downloads | Tater Tube",
-        "Download a ready-to-flash Raspberry Pi image for Tater Tube Retro.",
-        body,
-        nav_key="retro",
-        depth=1,
+        "Download Tater Tube Retro for Raspberry Pi, supported Anbernic and TrimUI handhelds, Steam Deck, and Linux.",
+        body, nav_key="retro", depth=1, retro_section="downloads",
     )
 
 
@@ -874,7 +767,24 @@ def render_server_guide_page() -> str:
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="game-library">
+      <div class="section-head">
+        <h2>Share games with Retro</h2>
+        <p>In <strong>Library → Game library</strong>, select a ROM folder and optional BIOS folder, then choose <strong>Save and scan</strong>. Match the system folder once, including when each game has its own subfolder.</p>
+        <p>Under <strong>Scanning &amp; covers</strong>, turn on Libretro lookup and download missing covers to save box art in each system’s Tater Tube folder. That folder needs to be writable. Retro downloads games and can sync compatible saves through the server.</p>
+      </div>
+      {action_link("Game Library guide", f"{SERVER_GITHUB_REPO}#game-library", secondary=True)}
+    </section>
+
+    <section class="section" id="youtube">
+      <div class="section-head">
+        <h2>Share YouTube playlists with Retro</h2>
+        <p>Under <strong>Library → YouTube</strong>, paste a public or unlisted playlist link, or add <strong>Public Access Starter</strong> from Playlist Shop. Paired Retro players see those playlists in Public Access and can tune into shuffled playlist channels.</p>
+      </div>
+      {action_link("YouTube setup guide", f"{SERVER_GITHUB_REPO}#youtube", secondary=True)}
+    </section>
+
+    <section class="section" id="tracking">
       <div class="section-head">
         <span class="eyebrow">Dashboard + Activity</span>
         <h2>See what every player is doing.</h2>
@@ -882,7 +792,7 @@ def render_server_guide_page() -> str:
       </div>
       <div class="grid grid-3">
         {simple_card("Named Players", "Name each paired box for its room, then rename or revoke it from the server.", ["PIN Pairing", "Friendly Names"])}
-        {simple_card("Active Streams", "See what is playing now, current progress, throughput, selected profile, and acceleration engine.", ["Now Playing", "Live Stats"])}
+        {simple_card("Active Streams", "See each player’s title and current progress. When a seek preview is available, it updates along with playback.", ["Now Playing", "Seek Previews"])}
         {simple_card("Playback Activity", "Review completed and interrupted local, Tube TV, and Newznab playback in one VCR-themed history view.", ["History", "Player", "HW Engine"])}
       </div>
     </section>
@@ -967,93 +877,50 @@ def render_server_guide_page() -> str:
 
 
 def render_setup_page() -> str:
-    flash_steps = "\n".join(
-        [
-            simple_card("1. Download", "Open the latest GitHub release and choose the NTSC, PAL, or Pi 5 HDMI image for your display."),
-            simple_card("2. Flash", "Use Raspberry Pi Imager, Balena Etcher, or dd to write the `.img.xz` to an SD card."),
-            simple_card("3. Boot", "Connect the display, audio, remote receiver, and network, then boot directly into Tater Tube."),
-        ]
-    )
     body = f"""
     <section class="section">
       <div class="section-head">
-        <span class="eyebrow">Tater Tube Retro</span>
-        <h1>Retro Setup</h1>
-        <p>Start with a ready-to-flash Raspberry Pi image, then configure your modules in Settings.</p>
+        <h1>Set up Tater Tube Retro</h1>
+        <p>Install Retro for your device, connect it to your network, then pair it with the server that hosts your library.</p>
+      </div>
+      <div class="retro-device-grid">
+        <a href="../images/index.html#pi-images"><h3>Raspberry Pi</h3><p>Flash the image for your display. Choose NTSC or PAL on composite Pi 4, or HDMI Auto on Pi 5.</p><span>Pi downloads →</span></a>
+        <a href="../images/index.html#handhelds"><h3>Handhelds</h3><p>Use the image for your exact model. Follow first-boot setup and connect to Wi-Fi.</p><span>Handheld downloads →</span></a>
+        <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Use the installer for Steam Deck or x86-64 Linux. On Steam Deck, install in Desktop Mode.</p><span>Desktop installers →</span></a>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pair">
       <div class="section-head">
-        <span class="eyebrow">Raspberry Pi</span>
-        <h2>Flash the image for your display.</h2>
-        <p>Choose the NTSC, PAL, or Pi 5 HDMI image. The Pi boots directly into Tater Tube as a dedicated appliance.</p>
-        <div class="action-row">
-          {action_link("Choose a Pi image", "../images/index.html#pi-images")}
-        </div>
+        <h2>Connect your server</h2>
+        <p>Install Tater Tube Server on your Mac, computer or NAS.</p>
       </div>
-      <div class="grid grid-3">
-        {flash_steps}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">The Tube backend</span>
-        <h2>Use Tater Tube Server for Tube TV, Stream, and Local libraries.</h2>
-        <p>Install the native app on an Apple Silicon Mac, or run the Docker image on a NAS, PC, or Linux host. It handles the shared Tube TV schedule, Newznab Stream, local media folders, music, player pairing, activity history, and optional hardware transcoding.</p>
-        <div class="action-row">
-          {action_link("Server setup", "../server/index.html")}
-          {action_link("Server downloads", SERVER_LATEST_RELEASE, secondary=True)}
-        </div>
+      <ol class="setup-steps">
+        <li>Add your movies, shows and music in <strong>Library → Media libraries</strong>. Use <strong>Game library</strong> for ROMs and BIOS files and <strong>YouTube</strong> for playlists.</li>
+        <li>In the server dashboard, open <strong>Players → Pair player → Create code</strong>.</li>
+        <li>On Retro, enter the server address and six-digit code. If you skipped setup, open <strong>Settings → Tater Tube Server</strong> from the home screen.</li>
+      </ol>
+      <p>On Raspberry Pi, you can also open <code>http://YOUR-PI-IP:24024/setup</code> from a phone or computer on the same network.</p>
+      <div class="action-row">
+        {action_link("Server setup guide", "../server/guide.html")}
+        {action_link("Full Retro setup guide", f"{RETRO_GUIDE}/README.md#connect-your-media", secondary=True)}
       </div>
     </section>
 
-    <section class="section split-section">
-      <div class="split-copy">
-        <span class="eyebrow">Normal update path</span>
-        <h2>Existing installs update from inside Tater Tube.</h2>
-        <p>On your Pi, use Settings, System, Check For Updates. The Pi updater also refreshes appliance helpers, runtime packages, RetroArch cores, Moonlight, Bluetooth support, boot splash, IR, fan control, and display setup.</p>
-        {command_box("bash <(curl -fsSL https://github.com/TaterTotterson/Tater-Tube/releases/latest/download/install.sh)", "SSH update fallback")}
+    <section class="section retro-pairing">
+      <div class="section-intro">
+        <h2>Update from inside Retro</h2>
+        <p>Open <strong>Settings → System → Check For Updates</strong> on Pi, handheld, Steam Deck or Linux.</p>
+        <p>If you’re upgrading from 1.x, add those libraries and playlists to the server first. Local and RetroNAS saves stay in their original locations. See the upgrade guide for the new Steam installer and save details.</p>
+        <a class="text-link" href="{RETRO_GUIDE}/README.md#upgrading-to-20">Read the Retro 2.0 upgrade guide</a>
       </div>
-      <figure class="image-panel">
-        <img src="../assets/images/tater-tube-boot.png" alt="Tater Tube boot screen">
-        <figcaption>The image boots into Tater Tube and keeps SSH available for recovery.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">Player Web Setup</span>
-        <h2>Configure Pi-side modules from another device.</h2>
-        <p>Open <code>http://tatertube.local:24024/setup</code> from a phone or computer on the same network. Pair The Tube to its server first, then configure VoD, Public Access, Tape Deck, Game Center, PC Link, local commercials, and custom VoD channels.</p>
-      </div>
-      <div class="grid grid-3">
-        {simple_card("The Tube", "Enter the server address and short-lived pairing PIN. Tube TV, Stream, Local, server music, guide data, and TaterText then arrive from the server.", ["Server URL", "Pairing PIN", "First Module"])}
-        {simple_card("Player Commercials", "Create local commercial categories for Public Access and VoD TV Mode. Tube TV commercials are managed separately by Tater Tube Server.", ["VoD", "Public Access", "No Repeat"])}
-        {simple_card("Custom VoD Channels", "Build named TV Mode channels from Plex, Emby, or Jellyfin movies and series. Custom channels appear first and can use a specific commercial category.", ["Movies", "Series", "Categories"])}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">Server Web UI</span>
-        <h2>Build The Tube from <code>http://SERVER-IP:8080</code>.</h2>
-        <p>Use the server UI to pair and name players, add Newznab and NNTP providers, scan local movies, series, and music, configure transcoding, upload Tube TV commercials, create channels, choose logos, and inspect the TV Guide and Activity history.</p>
-      </div>
-      <div class="grid grid-3">
-        {simple_card("1. Add Libraries", "Add native folder paths on macOS, or map folders into Docker, then configure Local Media and scan metadata.", ["Movies", "Series", "Music"])}
-        {simple_card("2. Build Tube TV", "Enable automatic channels or create your own from genres, movies, series, seasons, and episodes.", ["Custom Channels", "Commercials", "Logos"])}
-        {simple_card("3. Pair Players", "Create a setup PIN, enter the server URL and PIN on each Pi, and give every box a room name.", ["Short-Lived PIN", "Named Players"])}
-      </div>
+      <img src="../assets/images/retro/boot.webp" alt="Tater Tube Retro's pixel-art boot logo on a black background" width="1050" height="591" loading="lazy">
     </section>
     """
     return page_template(
         "Retro Setup | Tater Tube",
-        "Tater Tube Retro setup for Raspberry Pi images, updates, and module configuration.",
-        body,
-        nav_key="retro",
-        depth=1,
+        "Install, pair and update Tater Tube Retro on Pi, handhelds, Steam Deck and Linux.",
+        body, nav_key="retro", depth=1, retro_section="setup",
     )
 
 
@@ -1071,7 +938,7 @@ POST /api/v1/player/volume-down
 POST /api/v1/player/mute
 POST /api/v1/player/key           {"key": "LEFT", "repeat": 1}
 POST /api/v1/library/search       {"query": "batman", "types": ["movie", "show", "game"], "limit": 10}
-POST /api/v1/library/launch       {"id": "vod:movie:ITEM_ID"}"""
+POST /api/v1/library/launch       {"id": "ITEM_ID_FROM_SEARCH"}"""
     server_endpoints = """GET  /api/tater/server
 POST /api/tater/players/pair
 GET  /api/tater/tv/lineup
@@ -1119,6 +986,7 @@ GET  /api/tater/streams/active"""
         body,
         nav_key="retro",
         depth=1,
+        retro_section="api",
     )
 
 
@@ -1273,7 +1141,6 @@ def render_wiki_index() -> str:
         f"""
         <article class="doc-card">
           <h3>{escape(title)}</h3>
-          <p>Generated from the Tater Tube website docs.</p>
           <a class="button button-secondary" href="{escape(slug)}.html">Open doc</a>
         </article>
         """
@@ -1284,7 +1151,7 @@ def render_wiki_index() -> str:
       <div class="section-head">
         <span class="eyebrow">Tater Tube Retro</span>
         <h1>Retro Docs</h1>
-        <p>This wiki section is generated from the Tater Tube source documentation so the website stays aligned with the app repo.</p>
+        <p>Installation, controls, and build notes for Tater Tube Retro.</p>
       </div>
       <div class="grid grid-3">
         {cards}
@@ -1297,6 +1164,7 @@ def render_wiki_index() -> str:
         body,
         nav_key="retro",
         depth=1,
+        retro_section="docs",
     )
 
 
@@ -1325,6 +1193,7 @@ def render_doc_page(slug: str, title: str, source_name: str) -> str:
         body,
         nav_key="retro",
         depth=1,
+        retro_section="article",
     )
 
 

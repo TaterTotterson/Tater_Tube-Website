@@ -1,117 +1,25 @@
-# Install Guide
+# Retro install guide
 
-Tater Tube is meant to run from a ready-to-flash Raspberry Pi appliance image.
+## Raspberry Pi
 
-## Choose An Image
+Use NTSC or PAL composite for a Pi 4 connected to a CRT, or HDMI Auto for Pi 5. Download the matching [Pi image](../images/index.html#pi-images).
 
-- **Pi 4 NTSC Composite** for North American and Japanese CRTs.
-- **Pi 4 PAL Composite** for PAL CRTs.
-- **Pi 5 HDMI Auto** for modern HDMI displays.
+## Handhelds
 
-Download the latest image from the Images page or the latest GitHub release.
+Check the [supported model list](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/HANDHELDS.md). If an image is split into parts, download every numbered part, the matching parts JSON, and `join-images.py` from the same release. Keep them in one folder and follow the [image join instructions](https://github.com/TaterTotterson/Tater-Tube-Retro#if-the-image-is-split-into-parts).
 
-## Flash The SD Card
+## Flash an SD card
 
-Use Raspberry Pi Imager, Balena Etcher, or another image-writing tool to flash the `.img.xz` file to an SD card.
+Back up the SD card before flashing. Write the complete image with Raspberry Pi Imager or balenaEtcher. For a handheld with two card slots, use TF1/INT. On first boot, the handheld prepares the card and restarts once. Then connect to Wi-Fi.
 
-After flashing:
+## Steam Deck and desktop Linux
 
-- Connect the Pi to the intended display.
-- Connect network.
-- Connect audio.
-- Connect the Argon IR receiver or a keyboard/controller for first setup.
-- Boot the Pi.
-
-Tater Tube starts automatically.
-
-## First Setup
-
-Open Settings inside Tater Tube and configure the modules you want:
-
-- Appearance for theme, highlight color, mascot art, and clock.
-- Features for enabling or hiding modules.
-- System for updates, SSH, fan control, sleep timer, and clock.
-- Gamepad for Bluetooth pairing and controller mapping.
-
-## Media Setup
-
-Video on Demand supports Emby, Jellyfin, and Plex.
-
-Video on Demand TV Mode can use automatic library channels plus custom movie and series channels created in the Web Setup UI. Custom channels can optionally use one specific local commercial category.
-
-Tape Deck uses Emby, Jellyfin, or Plex music libraries.
-
-Public Access uses public YouTube playlist IDs or playlist URLs.
-
-Public Access TV Mode and Video on Demand TV Mode can use local commercial categories uploaded through the Web Setup UI. Commercial playback rotates through the selected pool before repeating. Video on Demand TV Mode also supports optional mid-roll commercial breaks.
-
-Over The Air uses HDHomeRun discovery or a configured device address.
-
-Game Center uses a RetroNAS/MiSTer-style ROM share.
-
-PC Link uses Sunshine on the host and Moonlight on the Pi.
-
-Usenet uses a Newznab provider and a compatible stream endpoint.
-
-## Web Setup
-
-Open:
-
-```text
-http://tatertube.local:24024/setup
-```
-
-Use Web Setup from a phone or computer to configure module logins, API keys, Sunshine pairing, local commercials, and custom Video on Demand TV Mode channels.
-
-## Updates
-
-Use:
-
-```text
-Settings -> System -> Check For Updates
-```
-
-The update splash keeps the Tater Tube image visible and shows a compact one-line bottom status while the update runs.
-
-For SSH recovery, use the release installer:
+Use the [Steam Deck or Linux installer](../images/index.html#steam-linux). Steam Deck users start in Desktop Mode, then find Tater Tube in the Non-Steam library in Gaming Mode. For desktop Linux, open a terminal in your downloads folder and use:
 
 ```bash
-bash <(curl -fsSL https://github.com/TaterTotterson/Tater-Tube/releases/latest/download/install.sh)
+bash install-steam-deck.sh --no-add-to-steam
 ```
 
-## Local API
+## Pair and update
 
-Check status:
-
-```bash
-curl http://tatertube.local:24024/api/v1/status
-```
-
-Search:
-
-```bash
-curl -sS http://tatertube.local:24024/api/v1/library/search \
-  -H 'Content-Type: application/json' \
-  -d '{"query":"batman","types":["movie","show","game"],"limit":10}'
-```
-
-Launch:
-
-```bash
-curl -sS http://tatertube.local:24024/api/v1/library/launch \
-  -H 'Content-Type: application/json' \
-  -d '{"id":"vod:movie:ITEM_ID"}'
-```
-
-If API auth is enabled, send `Authorization: Bearer <token>` or `X-TaterTube-Token: <token>`.
-
-## Recovery
-
-SSH is enabled by default on the appliance image so the device can be debugged without reflashing.
-
-Useful checks:
-
-```bash
-journalctl -u tatertube -b
-sudo systemctl restart tatertube
-```
+Follow the [pairing instructions](../setup/index.html#pair) to share your server libraries. For normal updates, open **Settings → System → Check For Updates**. Check the [upstream installation guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/INSTALL.md) for display and device details.

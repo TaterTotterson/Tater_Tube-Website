@@ -1,69 +1,25 @@
-# Tater Tube
+# Tater Tube Retro
 
-Tater Tube is a retro media appliance for Raspberry Pi. It boots straight into a VCR-style interface and keeps the Linux desktop out of the normal couch experience.
+Retro puts television, music, and games behind a pixel-art menu. It runs on Raspberry Pi 4 and 5, supported Anbernic and TrimUI handhelds, Steam Deck, and x86-64 Linux PCs.
 
-The project targets two appliance styles:
+## What you can do
 
-- Raspberry Pi 4 composite output for CRT televisions, with separate NTSC and PAL images.
-- Raspberry Pi 5 HDMI output for modern displays, using the display's preferred mode.
+- **The Tube** browses movies and shows and tunes into the shared Tube TV schedule. Try channel 100 for TaterText and channel 999 for the scrolling guide.
+- **Game Center** lists your server’s ROMs by system. It supports compatible emulators, native ports, controller settings, and saves.
+- **Tape Deck** plays server albums in the Mixtape player with a live visualizer and queue.
+- **Public Access** plays YouTube playlists shared through Tater Tube Server.
+- **Over The Air** tunes an HDHomeRun.
+- **PC Link** streams games and apps from a computer running Sunshine.
 
-## Modules
+## Pair your server
 
-- **Over The Air** tunes HDHomeRun channels directly with an old-TV channel overlay.
-- **Video on Demand** connects to Emby, Jellyfin, or Plex for movies, shows, collections, resume, TV Mode, custom TV Mode channels, and optional mid-roll commercials.
-- **Public Access** plays saved YouTube playlists, supports multiple playlists, and includes playlist-based TV Mode with local commercials.
-- **Usenet** browses media-focused Newznab categories, search, and trending feeds, then launches streams through a compatible streamer.
-- **Tape Deck** plays music albums from Emby, Jellyfin, or Plex with a cassette-style interface.
-- **Game Center** browses RetroNAS/MiSTer-style ROM folders and launches RetroArch cores.
-- **PC Link** pairs with Sunshine through Moonlight for PC or Mac game streaming.
-- **Local Files** plays local videos and playlists from folders on the Pi.
+Add your collection in Tater Tube Server. Under **Players → Pair player**, create a code, then enter it with your server address in Retro. Over The Air and PC Link connect directly to your hardware.
 
-## Images
+Tater Tube Core is optional. It adds Watch and Play recommendations and can read a startup greeting. If you configure a Generate model in Tater, Tater’s Picks can display pixel illustrations as well.
 
-The release page includes three ready-to-flash images:
+## More information
 
-- Pi 4 NTSC Composite
-- Pi 4 PAL Composite
-- Pi 5 HDMI Auto
-
-Download the image that matches the display, flash it to an SD card, and boot the Pi. Tater Tube starts automatically.
-
-## Updates
-
-Existing installs update from inside Tater Tube:
-
-```text
-Settings -> System -> Check For Updates
-```
-
-The updater refreshes the app, helpers, runtime packages, controller support, RetroArch cores, Moonlight, boot assets, IR support, Bluetooth support, fan control, and display setup without a full reflash. During updates the splash uses a compact one-line bottom status so it does not cover the logo.
-
-## Web Setup
-
-Open `http://tatertube.local:24024/setup` from a phone or computer on the same network to configure modules without typing everything on the TV.
-
-The Web Setup UI includes module logins and API keys, local commercial categories with video uploads, and custom Video on Demand TV Mode channel creation from Plex, Emby, or Jellyfin movies and series. Custom VoD TV channels can optionally use one specific commercial category, and TV Mode rotates commercials without repeating until the selected pool has played.
-
-## API
-
-Tater Tube exposes a local HTTP API on port 24024 for companion apps and remote-control integrations.
-
-```bash
-curl http://tatertube.local:24024/api/v1/status
-```
-
-If API auth is enabled, callers send:
-
-```text
-Authorization: Bearer <token>
-```
-
-or:
-
-```text
-X-TaterTube-Token: <token>
-```
-
-## Credits
-
-Tater Tube began as a fork of the original upstream retro media player project and is now focused on Tater Tube appliance images, Emby/Jellyfin and Plex support, HDHomeRun OTA, Public Access, Usenet streaming, RetroNAS games, PC Link, and Argon IR defaults.
+- [Retro setup](../setup/index.html)
+- [Downloads](../images/index.html)
+- [The current Retro README](https://github.com/TaterTotterson/Tater-Tube-Retro#readme)
+- [Upgrade notes for Retro 2.0](https://github.com/TaterTotterson/Tater-Tube-Retro#upgrading-to-20)

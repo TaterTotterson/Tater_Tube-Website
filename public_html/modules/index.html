@@ -3,19 +3,19 @@
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Overview of The Tube, Tube TV, VOD, OTA, Public Access, Tape Deck, Game Center, PC Link, and Local Files.">
-          <meta name="theme-color" content="#17191b">
+          <meta name="description" content="Explore the current Tater Tube Retro modules for movies, television, music, games, YouTube, and PC streaming.">
+          <meta name="theme-color" content="#15101a">
           <meta property="og:type" content="website">
-          <meta property="og:title" content="Retro Modules | Tater Tube">
-          <meta property="og:description" content="Overview of The Tube, Tube TV, VOD, OTA, Public Access, Tape Deck, Game Center, PC Link, and Local Files.">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta property="og:title" content="Retro modules | Tater Tube">
+          <meta property="og:description" content="Explore the current Tater Tube Retro modules for movies, television, music, games, YouTube, and PC streaming.">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/retro/boot.webp">
           <meta name="twitter:card" content="summary_large_image">
-          <title>Retro Modules | Tater Tube</title>
+          <title>Retro modules | Tater Tube</title>
           <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
-          <link rel="stylesheet" href="../assets/refresh.css?v=4b12688bbe46">
-          <script src="../assets/site.js?v=a34b628ed905" defer></script>
+          <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b"><link rel="stylesheet" href="../assets/retro.css?v=5e0778d369cc">
+          <script src="../assets/site.js?v=0846482bfebc" defer></script>
         </head>
         <body class="retro-page redesigned-page" data-page="retro">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,22 +24,22 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
 <a class="nav-link" href="../server/index.html">Server</a>
+<a class="nav-link is-active" href="../retro/index.html">Retro</a>
 <a class="nav-link" href="../docs/index.html">Docs</a>
 <a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main id="main-content" tabindex="-1"><div class="docs-breadcrumb"><a href="../docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>Retro Modules</span></div>
+          <main id="main-content" tabindex="-1"><nav class="retro-section-nav" aria-label="Tater Tube Retro sections"><a href="../retro/index.html#screens">Screenshots</a><a href="../images/index.html">Downloads</a><a href="../modules/index.html" aria-current="page">Modules</a><a href="../setup/index.html">Setup guide</a><a href="../wiki/index.html">Retro docs</a></nav><div class="docs-breadcrumb"><a href="../retro/index.html">Tater Tube Retro</a><span aria-hidden="true">/</span><span>Retro modules</span></div>
     <section class="section">
       <div class="section-head">
-        <span class="eyebrow">Tater Tube Retro</span>
-        <h1>Retro Modules</h1>
-        <p>Tater Tube keeps media, games, PC streaming, and local playback in separate focused modules. The main menu can show a matching Tater mascot for each one.</p>
+        <h1>Retro modules</h1>
+        <p>Choose a section from the home screen. One server pairing brings your movies, shows, music, games and YouTube playlists together. Over The Air and PC Link connect directly to your tuner and computer.</p>
       </div>
       <div class="grid module-grid">
         <article class="module-card">
   <img src="../assets/images/usenet.png" alt="">
   <h3>The Tube</h3>
-  <p>Connect to Tater Tube Server for Tube TV channels, Discovery, local movie and TV libraries, music, resume history, and server-side transcoding.</p>
-  <div class="chip-row"><span class="chip">Tube TV</span><span class="chip">Discovery + Local</span><span class="chip">Server</span></div>
+  <p>Browse your movies and shows, continue where you left off, or tune into your server’s shared Tube TV channels.</p>
+  <div class="chip-row"><span class="chip">Movies &amp; TV</span><span class="chip">Tube TV</span><span class="chip">Continue Watching</span></div>
 </article>
 
 <article class="module-card">
@@ -50,108 +50,64 @@
 </article>
 
 <article class="module-card">
-  <img src="../assets/images/video-on-demand.png" alt="">
-  <h3>Video on Demand</h3>
-  <p>Browse Emby, Jellyfin, or Plex libraries from a VCR-style interface with resume playback, TV Mode, editable custom channels, no-repeat local commercials, and optional mid-roll breaks.</p>
-  <div class="chip-row"><span class="chip">Emby/Jellyfin</span><span class="chip">Mid-Roll</span><span class="chip">Custom Channels</span></div>
-</article>
-
-<article class="module-card">
   <img src="../assets/images/public-access.png" alt="">
   <h3>Public Access</h3>
-  <p>Save public YouTube playlists, browse videos from the couch, and run TV Mode with shuffled playlist channels and no-repeat local commercial categories.</p>
-  <div class="chip-row"><span class="chip">YouTube Playlists</span><span class="chip">yt-dlp</span><span class="chip">Commercials</span></div>
+  <p>Add YouTube playlists in Tater Tube Server or choose one from Playlist Shop. Open a video or use TV Mode for shuffled playlist channels.</p>
+  <div class="chip-row"><span class="chip">YouTube playlists</span><span class="chip">Playlist Shop</span><span class="chip">TV Mode</span></div>
 </article>
 
 <article class="module-card">
   <img src="../assets/images/tape-deck.png" alt="">
   <h3>Tape Deck</h3>
-  <p>A cassette-deck music player for Tater Tube Server, Emby/Jellyfin, or Plex albums, complete with album-as-tape browsing, audio-reactive VU visuals, and tape-style fast-forward.</p>
-  <div class="chip-row"><span class="chip">Server Music</span><span class="chip">Albums</span><span class="chip">VU Meter</span></div>
+  <p>Play albums from your server with the Mixtape player, live visuals, a queue, shuffle, and repeat. Supported handhelds can pulse their lights with music.</p>
+  <div class="chip-row"><span class="chip">Server music</span><span class="chip">Mixtape</span><span class="chip">Audio visualizer</span></div>
 </article>
 
 <article class="module-card">
   <img src="../assets/images/game-center.png" alt="">
   <h3>Game Center</h3>
-  <p>Browse RetroNAS/MiSTer ROM shares and launch supported systems straight into RetroArch without exposing the RetroArch menu.</p>
-  <div class="chip-row"><span class="chip">RetroNAS</span><span class="chip">RetroArch</span><span class="chip">Controllers</span></div>
+  <p>Browse games from your server, launch emulators or supported native ports, customize controls, and sync compatible saves.</p>
+  <div class="chip-row"><span class="chip">ROM library</span><span class="chip">RetroArch</span><span class="chip">Save sync</span></div>
 </article>
 
 <article class="module-card">
   <img src="../assets/images/pc-link.png" alt="">
   <h3>PC Link</h3>
-  <p>Pair with Sunshine through Moonlight, list host apps, and stream a stable Pi profile from a PC or Mac into the Tater Tube appliance.</p>
+  <p>Pair with a computer running Sunshine through Moonlight and stream its games and apps to Retro.</p>
   <div class="chip-row"><span class="chip">Sunshine</span><span class="chip">Moonlight</span><span class="chip">Game Streaming</span></div>
-</article>
-
-<article class="module-card">
-  <img src="../assets/images/local-files.png" alt="">
-  <h3>Local Files</h3>
-  <p>Browse local folders on the Pi and play common video files or playlists with loop and shuffle options.</p>
-  <div class="chip-row"><span class="chip">Local Video</span><span class="chip">M3U</span><span class="chip">Shuffle</span></div>
 </article>
 
       </div>
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">TV Mode</span>
-        <h2>Three ways to turn a library into channels.</h2>
-        <p>Each TV Mode keeps the same channel-up, channel-down, VCR overlay, and commercial-break feel while using the source that best fits the module.</p>
-      </div>
+      <div class="section-head"><h2>Find something to watch or play</h2></div>
       <div class="grid grid-3">
         <article class="info-card">
   <h3>Tube TV</h3>
-  <p>Tater Tube Server plans one shared timeline for every paired player. It creates category channels, honors custom channel numbers, inserts server-hosted commercials, and keeps every box tuned to the same point in the schedule.</p>
-  <div class="chip-row"><span class="chip">Server Scheduled</span><span class="chip">Shared Channels</span><span class="chip">Guide CH 999</span></div>
-</article>
+  <p>Tune into a shared schedule from Tater Tube Server. Surf channels with Up and Down, open TaterText on channel 100, or tune to channel 999 for the scrolling Tater Guide.</p>
 
-        <article class="info-card">
-  <h3>VoD TV Mode</h3>
-  <p>Turn Plex, Emby, or Jellyfin movies and series into automatic or custom channels. Playback stays local to that Tater Tube box and supports selected commercial categories and optional mid-rolls.</p>
-  <div class="chip-row"><span class="chip">Plex/Emby/Jellyfin</span><span class="chip">Custom Channels</span><span class="chip">Mid-Roll</span></div>
 </article>
 
         <article class="info-card">
   <h3>Public Access TV Mode</h3>
-  <p>Turn saved YouTube playlists into shuffled public-access channels and mix in selected local commercial categories between videos.</p>
-  <div class="chip-row"><span class="chip">YouTube</span><span class="chip">Playlist Channels</span><span class="chip">Commercials</span></div>
+  <p>Turn playlists shared by the server into shuffled channels. Add playlists under Library → YouTube in the server dashboard.</p>
+
+</article>
+
+        <article class="info-card">
+  <h3>Tater’s Picks</h3>
+  <p>With optional Tater Tube Core, get Watch and Play suggestions based on viewing and play history. Press X to hear the current suggestion.</p>
+
 </article>
 
       </div>
     </section>
-
-    <section class="section flow-section">
-      <div class="section-head">
-        <span class="eyebrow">Tube TV dial</span>
-        <h2>A complete little cable system inside The Tube.</h2>
-        <p>Custom channel 01 appears only when it is explicitly created. Automatic channels begin at 02, TaterText occupies the high channel pages, and the continuously scrolling Tater Guide lives on channel 999.</p>
+    <section class="section">
+      <div class="section-head"><h2>Set up your controller</h2>
+        <p>Test and remap controls under Settings → Gamepad → Controller Setup. In Game Center, select a system or game and press the button beside Controls to change how the D-pad and stick work.</p>
       </div>
-      <div class="flow-strip">
-        <div><strong>CH 01</strong><span>Optional custom channel</span></div>
-        <div><strong>CH 02+</strong><span>Custom + automatic channels</span></div>
-        <div><strong>100-888</strong><span>TaterText pages</span></div>
-        <div><strong>CH 999</strong><span>Scrolling Tater Guide</span></div>
-      </div>
-    </section>
-
-    <section class="section split-section">
-      <div class="split-copy">
-        <span class="eyebrow">Shared controls</span>
-        <h2>Remote, controller, keyboard, and API control use one app shell.</h2>
-        <p>The Pi image includes Argon IR defaults, Bluetooth controller pairing, a controller mapper, media keys, mpv OSD overlays, and a local HTTP API for companion apps.</p>
-        <div class="chip-row">
-          <span class="chip">Argon IR</span>
-          <span class="chip">Bluetooth gamepads</span>
-          <span class="chip">USB controllers</span>
-          <span class="chip">HTTP API</span>
-        </div>
-      </div>
-      <figure class="image-panel">
-        <img src="../assets/images/game-center.png" alt="Tater mascot holding a game controller">
-        <figcaption>Controllers can navigate Tater Tube and map into RetroArch cores.</figcaption>
-      </figure>
+      <a class="text-link" href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/README.md#everyday-controls">See the controls guide</a>
     </section>
     </main>
           <footer class="site-footer">

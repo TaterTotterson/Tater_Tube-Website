@@ -1,62 +1,23 @@
 # Build Guide
 
-Most users should use the ready-to-flash release images. Build locally only when changing the app, the image profile, or the website.
+The [Retro release page](https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest) provides Pi images, handheld images, and installers for Steam Deck and Linux.
 
 ## Website
 
-Build the static website:
+Edit the content under `scripts/` and `docs/content/`, then rebuild:
 
 ```bash
-python3 scripts/update_site.py
-```
-
-The website script keeps a source checkout in:
-
-```text
-.cache/tater-tube-source
-```
-
-It clones the Tater Tube app repo if the cache is missing and fetches the latest `main` when the cache already exists.
-
-Preview locally:
-
-```bash
+python3 scripts/update_site.py --skip-sync
 python3 -m http.server 8080 -d public_html
 ```
 
-## App Development
+For the normal source sync, run `python3 scripts/update_site.py` without the skip flag. The site uses Tater Tube Retro’s current repository for source docs and assets.
 
-For quick app UI checks on macOS, build the local test app from the Tater Tube source repo. The macOS build is for development only and is not a release target.
+## Retro app and images
 
-For Pi testing, use the release image or build an image profile.
+- [Local app development and custom Pi images](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/BUILDING.md)
+- [Handheld firmware build profiles](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/HANDHELDS.md#build-a-model)
+- [Steam Deck and Linux release builds](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/BUILDING.md#steam-deck-and-linux-x86_64)
+- [Tagged releases and OTA feeds](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/BUILDING.md#tagged-releases-and-ota-updates)
 
-## Image Profiles
-
-The appliance image builder supports:
-
-- `crt-ntsc`
-- `crt-pal`
-- `pi5-hdmi-auto`
-
-Build examples from the Tater Tube source repo:
-
-```bash
-PI_IMAGE_PROFILE=crt-ntsc PI_IMAGE_NAME=tater-tube-ntsc ./scripts/build-pi-image.sh
-PI_IMAGE_PROFILE=crt-pal PI_IMAGE_NAME=tater-tube-pal ./scripts/build-pi-image.sh
-PI_IMAGE_PROFILE=pi5-hdmi-auto PI_IMAGE_NAME=tater-tube-pi5-hdmi-auto ./scripts/build-pi-image.sh
-```
-
-The release workflow publishes the app update bundle and the three ready-to-flash Raspberry Pi images.
-
-## Release Artifacts
-
-Each release should include:
-
-- Pi 4 NTSC composite image.
-- Pi 4 PAL composite image.
-- Pi 5 HDMI auto image.
-- App update tarball.
-- Installer script.
-- Checksums.
-
-The website Images page reads the latest GitHub release at page load and links directly to the current image files.
+The website’s download page reads the latest published Retro release and links to the image or parts available for the selected device.

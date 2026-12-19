@@ -103,11 +103,12 @@
     });
   });
 
+  const retroRepo = "TaterTotterson/Tater-Tube-Retro";
   const releaseConfigs = {
-    "TaterTotterson/Tater-Tube": {
-      latestUrl: "https://github.com/TaterTotterson/Tater-Tube/releases/latest",
-      apiUrl: "https://api.github.com/repos/TaterTotterson/Tater-Tube/releases/latest",
-      readyMessage: "Direct image links are ready.",
+    [retroRepo]: {
+      latestUrl: `https://github.com/${retroRepo}/releases/latest`,
+      apiUrl: `https://api.github.com/repos/${retroRepo}/releases/latest`,
+      readyMessage: "Choose a device below.",
       missingFileMessage: "Open release to download",
       downloadText: "Download image",
       matchers: {
@@ -150,7 +151,47 @@
     });
   };
 
-  const releaseRepoFor = (element) => element?.getAttribute("data-release-repo") || "TaterTotterson/Tater-Tube";
+  const releaseRepoFor = (element) => element?.getAttribute("data-release-repo") || retroRepo;
+
+  const showHandheldDownloads = (assets) => {
+    const panel = document.querySelector("[data-handheld-downloads]");
+    if (!panel) return;
+    const model = panel.querySelector("[data-handheld-model]");
+    const status = panel.querySelector("[data-handheld-status]");
+    const files = panel.querySelector("[data-handheld-files]");
+    const joiner = assets.find((asset) => asset.name === "join-images.py");
+    const render = () => {
+      files.replaceChildren();
+      const id = model.value;
+      if (!/^[a-z0-9-]+$/.test(id)) {
+        status.textContent = "";
+        return;
+      }
+      const pattern = new RegExp(`-${id}-muos[0-9.]+\\.img\\.(?:gz|xz)(?:\\.part[0-9]+|\\.parts\\.json)?$`, "i");
+      const matchingAssets = assets.filter((asset) => pattern.test(asset.name));
+      const image = matchingAssets.find((asset) => /\.img\.(gz|xz)$/i.test(asset.name));
+      const parts = matchingAssets.filter((asset) => /\.part[0-9]+$/.test(asset.name))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const manifest = matchingAssets.find((asset) => asset.name.endsWith(".parts.json"));
+      const downloads = image ? [image] : parts.length && manifest && joiner ? [...parts, manifest, joiner] : [];
+      status.textContent = downloads.length
+        ? image ? "Download the image for your model." : "Download all of these files into the same folder."
+        : "No complete image was found. Check the release page and confirm your model.";
+      downloads.forEach((asset) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = asset.browser_download_url;
+        link.textContent = asset.name;
+        const size = document.createElement("span");
+        size.textContent = formatBytes(asset.size);
+        item.append(link, size);
+        files.append(item);
+      });
+    };
+    model.addEventListener("change", render);
+    panel.hidden = false;
+    render();
+  };
 
   const setReleaseStatus = (panel, message) => {
     const status = panel?.querySelector("[data-release-status]");
@@ -158,7 +199,7 @@
   };
 
   const hydrateRelease = async (repo) => {
-    const config = releaseConfigs[repo] || releaseConfigs["TaterTotterson/Tater-Tube"];
+    const config = releaseConfigs[repo] || releaseConfigs[retroRepo];
     const panels = [...document.querySelectorAll("[data-latest-release]")].filter((panel) => releaseRepoFor(panel) === repo);
     const cards = [...document.querySelectorAll("[data-release-card]")].filter((card) => releaseRepoFor(card) === repo);
     if (!panels.length && !cards.length) return;
@@ -173,6 +214,7 @@
       const releaseUrl = release.html_url || config.latestUrl;
       const releaseName = release.name || release.tag_name || "Latest release";
       const releaseDate = formatDate(release.published_at);
+      if (repo === retroRepo && Array.isArray(release.assets)) showHandheldDownloads(release.assets);
 
       panels.forEach((panel) => {
         const tag = panel.querySelector("[data-release-tag]");

@@ -4,18 +4,18 @@
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <meta name="description" content="Generated Tater Tube documentation page for Project README.">
-          <meta name="theme-color" content="#17191b">
+          <meta name="theme-color" content="#15101a">
           <meta property="og:type" content="website">
           <meta property="og:title" content="Project README | Tater Tube Docs">
           <meta property="og:description" content="Generated Tater Tube documentation page for Project README.">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/retro/boot.webp">
           <meta name="twitter:card" content="summary_large_image">
           <title>Project README | Tater Tube Docs</title>
           <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
-          <link rel="stylesheet" href="../assets/refresh.css?v=4b12688bbe46">
-          <script src="../assets/site.js?v=a34b628ed905" defer></script>
+          <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b"><link rel="stylesheet" href="../assets/retro.css?v=5e0778d369cc">
+          <script src="../assets/site.js?v=0846482bfebc" defer></script>
         </head>
         <body class="retro-page redesigned-page" data-page="retro">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,54 +24,34 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
 <a class="nav-link" href="../server/index.html">Server</a>
+<a class="nav-link is-active" href="../retro/index.html">Retro</a>
 <a class="nav-link" href="../docs/index.html">Docs</a>
 <a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main id="main-content" tabindex="-1"><div class="docs-breadcrumb"><a href="../docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>Project README</span></div>
+          <main id="main-content" tabindex="-1"><nav class="retro-section-nav" aria-label="Tater Tube Retro sections"><a href="../retro/index.html#screens">Screenshots</a><a href="../images/index.html">Downloads</a><a href="../modules/index.html">Modules</a><a href="../setup/index.html">Setup guide</a><a href="../wiki/index.html">Retro docs</a></nav><div class="docs-breadcrumb"><a href="../retro/index.html">Tater Tube Retro</a><span aria-hidden="true">/</span><span>Project README</span></div>
     <section class="section wiki-body">
       <article class="article">
-        <h2 id="tater-tube">Tater Tube</h2>
-<p>Tater Tube is a retro media appliance for Raspberry Pi. It boots straight into a VCR-style interface and keeps the Linux desktop out of the normal couch experience.</p>
-<p>The project targets two appliance styles:</p>
+        <h2 id="tater-tube-retro">Tater Tube Retro</h2>
+<p>Retro puts television, music, and games behind a pixel-art menu. It runs on Raspberry Pi 4 and 5, supported Anbernic and TrimUI handhelds, Steam Deck, and x86-64 Linux PCs.</p>
+<h3 id="what-you-can-do">What you can do</h3>
 <ul>
-<li>Raspberry Pi 4 composite output for CRT televisions, with separate NTSC and PAL images.</li>
-<li>Raspberry Pi 5 HDMI output for modern displays, using the display&#x27;s preferred mode.</li>
+<li><strong>The Tube</strong> browses movies and shows and tunes into the shared Tube TV schedule. Try channel 100 for TaterText and channel 999 for the scrolling guide.</li>
+<li><strong>Game Center</strong> lists your server’s ROMs by system. It supports compatible emulators, native ports, controller settings, and saves.</li>
+<li><strong>Tape Deck</strong> plays server albums in the Mixtape player with a live visualizer and queue.</li>
+<li><strong>Public Access</strong> plays YouTube playlists shared through Tater Tube Server.</li>
+<li><strong>Over The Air</strong> tunes an HDHomeRun.</li>
+<li><strong>PC Link</strong> streams games and apps from a computer running Sunshine.</li>
 </ul>
-<h3 id="modules">Modules</h3>
+<h3 id="pair-your-server">Pair your server</h3>
+<p>Add your collection in Tater Tube Server. Under <strong>Players → Pair player</strong>, create a code, then enter it with your server address in Retro. Over The Air and PC Link connect directly to your hardware.</p>
+<p>Tater Tube Core is optional. It adds Watch and Play recommendations and can read a startup greeting. If you configure a Generate model in Tater, Tater’s Picks can display pixel illustrations as well.</p>
+<h3 id="more-information">More information</h3>
 <ul>
-<li><strong>Over The Air</strong> tunes HDHomeRun channels directly with an old-TV channel overlay.</li>
-<li><strong>Video on Demand</strong> connects to Emby, Jellyfin, or Plex for movies, shows, collections, resume, TV Mode, custom TV Mode channels, and optional mid-roll commercials.</li>
-<li><strong>Public Access</strong> plays saved YouTube playlists, supports multiple playlists, and includes playlist-based TV Mode with local commercials.</li>
-<li><strong>Usenet</strong> browses media-focused Newznab categories, search, and trending feeds, then launches streams through a compatible streamer.</li>
-<li><strong>Tape Deck</strong> plays music albums from Emby, Jellyfin, or Plex with a cassette-style interface.</li>
-<li><strong>Game Center</strong> browses RetroNAS/MiSTer-style ROM folders and launches RetroArch cores.</li>
-<li><strong>PC Link</strong> pairs with Sunshine through Moonlight for PC or Mac game streaming.</li>
-<li><strong>Local Files</strong> plays local videos and playlists from folders on the Pi.</li>
+<li><a href="../setup/index.html">Retro setup</a></li>
+<li><a href="../images/index.html">Downloads</a></li>
+<li><a href="https://github.com/TaterTotterson/Tater-Tube-Retro#readme">The current Retro README</a></li>
+<li><a href="https://github.com/TaterTotterson/Tater-Tube-Retro#upgrading-to-20">Upgrade notes for Retro 2.0</a></li>
 </ul>
-<h3 id="images">Images</h3>
-<p>The release page includes three ready-to-flash images:</p>
-<ul>
-<li>Pi 4 NTSC Composite</li>
-<li>Pi 4 PAL Composite</li>
-<li>Pi 5 HDMI Auto</li>
-</ul>
-<p>Download the image that matches the display, flash it to an SD card, and boot the Pi. Tater Tube starts automatically.</p>
-<h3 id="updates">Updates</h3>
-<p>Existing installs update from inside Tater Tube:</p>
-<pre><code>Settings -&gt; System -&gt; Check For Updates</code></pre>
-<p>The updater refreshes the app, helpers, runtime packages, controller support, RetroArch cores, Moonlight, boot assets, IR support, Bluetooth support, fan control, and display setup without a full reflash. During updates the splash uses a compact one-line bottom status so it does not cover the logo.</p>
-<h3 id="web-setup">Web Setup</h3>
-<p>Open <code>http://tatertube.local:24024/setup</code> from a phone or computer on the same network to configure modules without typing everything on the TV.</p>
-<p>The Web Setup UI includes module logins and API keys, local commercial categories with video uploads, and custom Video on Demand TV Mode channel creation from Plex, Emby, or Jellyfin movies and series. Custom VoD TV channels can optionally use one specific commercial category, and TV Mode rotates commercials without repeating until the selected pool has played.</p>
-<h3 id="api">API</h3>
-<p>Tater Tube exposes a local HTTP API on port 24024 for companion apps and remote-control integrations.</p>
-<pre><code>curl http://tatertube.local:24024/api/v1/status</code></pre>
-<p>If API auth is enabled, callers send:</p>
-<pre><code>Authorization: Bearer &lt;token&gt;</code></pre>
-<p>or:</p>
-<pre><code>X-TaterTube-Token: &lt;token&gt;</code></pre>
-<h3 id="credits">Credits</h3>
-<p>Tater Tube began as a fork of the original upstream retro media player project and is now focused on Tater Tube appliance images, Emby/Jellyfin and Plex support, HDHomeRun OTA, Public Access, Usenet streaming, RetroNAS games, PC Link, and Argon IR defaults.</p>
       </article>
       <nav class="doc-nav" aria-label="Docs">
         <a href="index.html">Docs home</a>

@@ -4,18 +4,18 @@
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <meta name="description" content="Generated Tater Tube documentation page for Install Guide.">
-          <meta name="theme-color" content="#17191b">
+          <meta name="theme-color" content="#15101a">
           <meta property="og:type" content="website">
           <meta property="og:title" content="Install Guide | Tater Tube Docs">
           <meta property="og:description" content="Generated Tater Tube documentation page for Install Guide.">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/retro/boot.webp">
           <meta name="twitter:card" content="summary_large_image">
           <title>Install Guide | Tater Tube Docs</title>
           <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
-          <link rel="stylesheet" href="../assets/refresh.css?v=4b12688bbe46">
-          <script src="../assets/site.js?v=a34b628ed905" defer></script>
+          <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b"><link rel="stylesheet" href="../assets/retro.css?v=5e0778d369cc">
+          <script src="../assets/site.js?v=0846482bfebc" defer></script>
         </head>
         <body class="retro-page redesigned-page" data-page="retro">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,77 +24,25 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
 <a class="nav-link" href="../server/index.html">Server</a>
+<a class="nav-link is-active" href="../retro/index.html">Retro</a>
 <a class="nav-link" href="../docs/index.html">Docs</a>
 <a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main id="main-content" tabindex="-1"><div class="docs-breadcrumb"><a href="../docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>Install Guide</span></div>
+          <main id="main-content" tabindex="-1"><nav class="retro-section-nav" aria-label="Tater Tube Retro sections"><a href="../retro/index.html#screens">Screenshots</a><a href="../images/index.html">Downloads</a><a href="../modules/index.html">Modules</a><a href="../setup/index.html">Setup guide</a><a href="../wiki/index.html">Retro docs</a></nav><div class="docs-breadcrumb"><a href="../retro/index.html">Tater Tube Retro</a><span aria-hidden="true">/</span><span>Install Guide</span></div>
     <section class="section wiki-body">
       <article class="article">
-        <h2 id="install-guide">Install Guide</h2>
-<p>Tater Tube is meant to run from a ready-to-flash Raspberry Pi appliance image.</p>
-<h3 id="choose-an-image">Choose An Image</h3>
-<ul>
-<li><strong>Pi 4 NTSC Composite</strong> for North American and Japanese CRTs.</li>
-<li><strong>Pi 4 PAL Composite</strong> for PAL CRTs.</li>
-<li><strong>Pi 5 HDMI Auto</strong> for modern HDMI displays.</li>
-</ul>
-<p>Download the latest image from the Images page or the latest GitHub release.</p>
-<h3 id="flash-the-sd-card">Flash The SD Card</h3>
-<p>Use Raspberry Pi Imager, Balena Etcher, or another image-writing tool to flash the <code>.img.xz</code> file to an SD card.</p>
-<p>After flashing:</p>
-<ul>
-<li>Connect the Pi to the intended display.</li>
-<li>Connect network.</li>
-<li>Connect audio.</li>
-<li>Connect the Argon IR receiver or a keyboard/controller for first setup.</li>
-<li>Boot the Pi.</li>
-</ul>
-<p>Tater Tube starts automatically.</p>
-<h3 id="first-setup">First Setup</h3>
-<p>Open Settings inside Tater Tube and configure the modules you want:</p>
-<ul>
-<li>Appearance for theme, highlight color, mascot art, and clock.</li>
-<li>Features for enabling or hiding modules.</li>
-<li>System for updates, SSH, fan control, sleep timer, and clock.</li>
-<li>Gamepad for Bluetooth pairing and controller mapping.</li>
-</ul>
-<h3 id="media-setup">Media Setup</h3>
-<p>Video on Demand supports Emby, Jellyfin, and Plex.</p>
-<p>Video on Demand TV Mode can use automatic library channels plus custom movie and series channels created in the Web Setup UI. Custom channels can optionally use one specific local commercial category.</p>
-<p>Tape Deck uses Emby, Jellyfin, or Plex music libraries.</p>
-<p>Public Access uses public YouTube playlist IDs or playlist URLs.</p>
-<p>Public Access TV Mode and Video on Demand TV Mode can use local commercial categories uploaded through the Web Setup UI. Commercial playback rotates through the selected pool before repeating. Video on Demand TV Mode also supports optional mid-roll commercial breaks.</p>
-<p>Over The Air uses HDHomeRun discovery or a configured device address.</p>
-<p>Game Center uses a RetroNAS/MiSTer-style ROM share.</p>
-<p>PC Link uses Sunshine on the host and Moonlight on the Pi.</p>
-<p>Usenet uses a Newznab provider and a compatible stream endpoint.</p>
-<h3 id="web-setup">Web Setup</h3>
-<p>Open:</p>
-<pre><code>http://tatertube.local:24024/setup</code></pre>
-<p>Use Web Setup from a phone or computer to configure module logins, API keys, Sunshine pairing, local commercials, and custom Video on Demand TV Mode channels.</p>
-<h3 id="updates">Updates</h3>
-<p>Use:</p>
-<pre><code>Settings -&gt; System -&gt; Check For Updates</code></pre>
-<p>The update splash keeps the Tater Tube image visible and shows a compact one-line bottom status while the update runs.</p>
-<p>For SSH recovery, use the release installer:</p>
-<pre><code>bash &lt;(curl -fsSL https://github.com/TaterTotterson/Tater-Tube/releases/latest/download/install.sh)</code></pre>
-<h3 id="local-api">Local API</h3>
-<p>Check status:</p>
-<pre><code>curl http://tatertube.local:24024/api/v1/status</code></pre>
-<p>Search:</p>
-<pre><code>curl -sS http://tatertube.local:24024/api/v1/library/search \
-  -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{&quot;query&quot;:&quot;batman&quot;,&quot;types&quot;:[&quot;movie&quot;,&quot;show&quot;,&quot;game&quot;],&quot;limit&quot;:10}&#x27;</code></pre>
-<p>Launch:</p>
-<pre><code>curl -sS http://tatertube.local:24024/api/v1/library/launch \
-  -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{&quot;id&quot;:&quot;vod:movie:ITEM_ID&quot;}&#x27;</code></pre>
-<p>If API auth is enabled, send <code>Authorization: Bearer &lt;token&gt;</code> or <code>X-TaterTube-Token: &lt;token&gt;</code>.</p>
-<h3 id="recovery">Recovery</h3>
-<p>SSH is enabled by default on the appliance image so the device can be debugged without reflashing.</p>
-<p>Useful checks:</p>
-<pre><code>journalctl -u tatertube -b
-sudo systemctl restart tatertube</code></pre>
+        <h2 id="retro-install-guide">Retro install guide</h2>
+<h3 id="raspberry-pi">Raspberry Pi</h3>
+<p>Use NTSC or PAL composite for a Pi 4 connected to a CRT, or HDMI Auto for Pi 5. Download the matching <a href="../images/index.html#pi-images">Pi image</a>.</p>
+<h3 id="handhelds">Handhelds</h3>
+<p>Check the <a href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/HANDHELDS.md">supported model list</a>. If an image is split into parts, download every numbered part, the matching parts JSON, and <code>join-images.py</code> from the same release. Keep them in one folder and follow the <a href="https://github.com/TaterTotterson/Tater-Tube-Retro#if-the-image-is-split-into-parts">image join instructions</a>.</p>
+<h3 id="flash-an-sd-card">Flash an SD card</h3>
+<p>Back up the SD card before flashing. Write the complete image with Raspberry Pi Imager or balenaEtcher. For a handheld with two card slots, use TF1/INT. On first boot, the handheld prepares the card and restarts once. Then connect to Wi-Fi.</p>
+<h3 id="steam-deck-and-desktop-linux">Steam Deck and desktop Linux</h3>
+<p>Use the <a href="../images/index.html#steam-linux">Steam Deck or Linux installer</a>. Steam Deck users start in Desktop Mode, then find Tater Tube in the Non-Steam library in Gaming Mode. For desktop Linux, open a terminal in your downloads folder and use:</p>
+<pre><code>bash install-steam-deck.sh --no-add-to-steam</code></pre>
+<h3 id="pair-and-update">Pair and update</h3>
+<p>Follow the <a href="../setup/index.html#pair">pairing instructions</a> to share your server libraries. For normal updates, open <strong>Settings → System → Check For Updates</strong>. Check the <a href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/INSTALL.md">upstream installation guide</a> for display and device details.</p>
       </article>
       <nav class="doc-nav" aria-label="Docs">
         <a href="index.html">Docs home</a>

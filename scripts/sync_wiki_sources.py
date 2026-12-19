@@ -13,7 +13,7 @@ PUBLIC_ROOT = WEBSITE_DIR / "public_html"
 IMAGE_DIR = PUBLIC_ROOT / "assets" / "images"
 FONT_DIR = PUBLIC_ROOT / "assets" / "fonts"
 SOURCE_DOC_DIR = WEBSITE_DIR / "docs" / "source"
-SOURCE_REPO_URL = os.getenv("TATER_TUBE_SOURCE_REPO", "https://github.com/TaterTotterson/Tater-Tube.git")
+SOURCE_REPO_URL = os.getenv("TATER_TUBE_SOURCE_REPO", "https://github.com/TaterTotterson/Tater-Tube-Retro.git")
 SOURCE_REF = os.getenv("TATER_TUBE_SOURCE_REF", "main")
 SOURCE_CACHE_DIR = WEBSITE_DIR / ".cache" / "tater-tube-source"
 

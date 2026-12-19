@@ -1,19 +1,19 @@
 # Tater Tube Website
 
-Static website for Tater Tube Server, Player, and Raspberry Pi Retro. The homepage and product pages use the shared Tater visual style, with detailed setup and reference pages kept in the field guide.
+Static website for Tater Tube Server, Player, and Retro. The homepage and modern products share the Tater visual style. Retro has a CRT-inspired section with screenshots, device downloads, and setup guides.
 
 The generated site lives in `public_html`.
 
 ## Editing the site
 
 - `scripts/site_content.py` contains the homepage, Player and Server landing pages, installation picker, and searchable Docs directory.
-- `scripts/build_wiki.py` generates every page, including the shared navigation, original-logo footer, Retro pages, privacy page, and detailed Server guide.
-- `public_html/assets/refresh.css` defines the shared Tater design and responsive layouts. Technical component layouts remain in `site.css`.
+- `scripts/build_wiki.py` generates the pages and shared navigation. `scripts/retro_content.py` contains the Retro landing page, screenshots, and supported handhelds.
+- `public_html/assets/refresh.css` defines the shared Tater design. Retro’s CRT styles live in `retro.css`. Technical component layouts remain in `site.css`.
 - `public_html/assets/site.js` handles accessible preview and installation tabs, Docs search, mobile navigation, command copying, and release downloads.
 
 The normal Python update/build workflow is unchanged. Edit the generator or content module rather than generated HTML so later updates preserve your changes. CSS and JavaScript URLs use content hashes to refresh browser caches after a rebuild.
 
-The site links to the current Tater Tube Player repository and platform downloads. The former Steam store promotion and Tater-Tube-Steam media-player installer links have been removed.
+The Retro download picker reads the latest published GitHub release. Actual Retro screenshots in `public_html/assets/images/retro` come from the app’s UI tests with sample content.
 
 Nunito is self-hosted under `public_html/assets/fonts` with its OFL license. No frontend package installation or Node build is needed.
 
@@ -34,7 +34,7 @@ By default the scripts keep a local Tater Tube source checkout at:
 If the cache is missing, the script clones:
 
 ```text
-https://github.com/TaterTotterson/Tater-Tube.git
+https://github.com/TaterTotterson/Tater-Tube-Retro.git
 ```
 
 If the cache already exists, the script fetches and resets it to the latest `main` before syncing docs and assets.
@@ -42,13 +42,13 @@ If the cache already exists, the script fetches and resets it to the latest `mai
 Use a local source checkout instead with:
 
 ```bash
-TATER_TUBE_SOURCE_DIR=/path/to/Tater-Tube python3 scripts/update_site.py
+TATER_TUBE_SOURCE_DIR=/path/to/Tater-Tube-Retro python3 scripts/update_site.py
 ```
 
 Use a different source repo or branch with:
 
 ```bash
-TATER_TUBE_SOURCE_REPO=https://github.com/example/Tater-Tube.git TATER_TUBE_SOURCE_REF=main python3 scripts/update_site.py
+TATER_TUBE_SOURCE_REPO=https://github.com/example/Tater-Tube-Retro.git TATER_TUBE_SOURCE_REF=main python3 scripts/update_site.py
 ```
 
 ## Local Preview

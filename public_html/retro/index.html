@@ -3,19 +3,19 @@
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Tater Tube is a VCR-style media frontend for Raspberry Pi CRT composite and Pi 5 HDMI builds.">
-          <meta name="theme-color" content="#17191b">
+          <meta name="description" content="A pixel-art player for your movies, Tube TV channels, music and classic games on Raspberry Pi, handhelds, Steam Deck and Linux.">
+          <meta name="theme-color" content="#15101a">
           <meta property="og:type" content="website">
-          <meta property="og:title" content="Tater Tube Retro | VCR-style media frontend">
-          <meta property="og:description" content="Tater Tube is a VCR-style media frontend for Raspberry Pi CRT composite and Pi 5 HDMI builds.">
-          <meta property="og:image" content="https://tatertube.tv/assets/images/og-modern.png">
+          <meta property="og:title" content="Tater Tube Retro | Watch, listen and play">
+          <meta property="og:description" content="A pixel-art player for your movies, Tube TV channels, music and classic games on Raspberry Pi, handhelds, Steam Deck and Linux.">
+          <meta property="og:image" content="https://tatertube.tv/assets/images/retro/boot.webp">
           <meta name="twitter:card" content="summary_large_image">
-          <title>Tater Tube Retro | VCR-style media frontend</title>
+          <title>Tater Tube Retro | Watch, listen and play</title>
           <link rel="icon" type="image/png" href="../assets/images/player-mascot.png">
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
-          <link rel="stylesheet" href="../assets/refresh.css?v=4b12688bbe46">
-          <script src="../assets/site.js?v=a34b628ed905" defer></script>
+          <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b"><link rel="stylesheet" href="../assets/retro.css?v=5e0778d369cc">
+          <script src="../assets/site.js?v=0846482bfebc" defer></script>
         </head>
         <body class="retro-page redesigned-page" data-page="retro">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,127 +24,70 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a class="nav-link" href="../player/index.html">Player</a>
 <a class="nav-link" href="../server/index.html">Server</a>
+<a class="nav-link is-active" href="../retro/index.html" aria-current="page">Retro</a>
 <a class="nav-link" href="../docs/index.html">Docs</a>
 <a class="nav-link nav-link-github" href="https://github.com/TaterTotterson" target="_blank" rel="noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 2-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 1a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>GitHub</a></nav>
           </header>
-          <main id="main-content" tabindex="-1"><div class="docs-breadcrumb"><a href="../docs/index.html">Tater Tube docs</a><span aria-hidden="true">/</span><span>Tater Tube Retro</span></div>
-    <section class="hero">
-      <img class="hero-bg" src="../assets/images/tater-tube-boot.png" alt="" aria-hidden="true">
-      <div class="hero-copy">
-        <span class="eyebrow">The VCR-style 240-MP interface</span>
-        <h1>Tater Tube Retro</h1>
-        <p>A VCR-style frontend for CRT or HDMI Raspberry Pi builds, led by The Tube: shared server-built TV channels, local libraries, and Discovery alongside Video on Demand, OTA, Public Access, Tape Deck, Game Center, PC Link, and local files.</p>
-        <div class="hero-actions">
-          <a class="button" href="../images/index.html">Retro downloads</a>
-          <a class="button button-secondary" href="../setup/index.html">Setup guide</a>
-          <a class="button button-secondary" href="../modules/index.html">View modules</a>
+          <main id="main-content" tabindex="-1">
+    <section class="retro-hero" aria-labelledby="retro-title">
+      <div class="retro-hero-inner">
+        <div class="retro-hero-copy">
+          <h1 id="retro-title">Tater Tube <span>Retro</span></h1>
+          <p>Watch your own channels, play classic games, and put on a mixtape from the same pixel-art menu.</p>
+          <div class="action-row">
+            <a class="button" href="../images/index.html">Get Retro</a>
+            <a class="button button-secondary" href="#screens">See the screens</a>
+          </div>
+          <ul class="retro-platforms" aria-label="Supported platforms">
+            <li>Raspberry Pi</li><li>Handhelds</li><li>Steam Deck</li><li>Linux</li>
+          </ul>
         </div>
-        <div class="hero-facts" aria-label="Tater Tube highlights">
-          <span>Raspberry Pi appliance</span>
-          <span>Pi 4 CRT composite</span>
-          <span>Pi 5 HDMI auto</span>
-        </div>
+        <figure class="retro-crt">
+          <div class="retro-crt-glass">
+            <img src="../assets/images/retro/home.webp" width="1024" height="768"
+                 alt="The Retro home screen with a pixel-art TV beside The Tube menu" fetchpriority="high">
+          </div>
+          <figcaption><span class="retro-power-light" aria-hidden="true"></span>Retro home screen <span class="retro-speaker" aria-hidden="true"></span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <nav class="retro-subnav" aria-label="Tater Tube Retro sections">
-      <a href="../modules/index.html">Modules</a>
-      <a href="../images/index.html">Downloads</a>
-      <a href="../setup/index.html">Setup</a>
-      <a href="../api/index.html">API</a>
-      <a href="../wiki/index.html">Docs</a>
-    </nav>
+    <nav class="retro-section-nav" aria-label="Tater Tube Retro sections"><a href="#screens">Screenshots</a><a href="../images/index.html">Downloads</a><a href="../modules/index.html">Modules</a><a href="../setup/index.html">Setup guide</a><a href="../wiki/index.html">Retro docs</a></nav>
 
-    <section class="section split-section">
-      <div class="split-copy">
-        <span class="eyebrow">The Tube + Tube TV</span>
-        <h2>Build the station once, then tune it from every Tater Tube box.</h2>
-        <p>Tater Tube Server scans local movies, series, and music; builds a shared TV schedule; and serves the same channel timeline to every paired player. Automatic genre and decade channels sit beside custom channels made from movies, series, seasons, or individual episodes.</p>
-        <div class="chip-row">
-          <span class="chip">Shared schedule</span>
-          <span class="chip">Custom channels</span>
-          <span class="chip">Commercial breaks</span>
-          <span class="chip">Channel logos</span>
-          <span class="chip">TaterText</span>
-          <span class="chip">Guide CH 999</span>
-        </div>
+    <section id="screens" class="section">
+      <div class="section-head">
+        <h2>Explore the menu</h2>
+        <p>Actual Retro screens with a sample library. The menu adapts to handhelds, CRTs, and widescreen displays.</p>
+      </div>
+
+    <div class="retro-gallery" data-tabs>
+      <div class="retro-gallery-tabs" role="tablist" aria-label="Retro screenshots"><a role="tab" id="retro-tab-home-wide" href="#retro-screen-home-wide" aria-controls="retro-screen-home-wide" aria-selected="true">Home</a><a role="tab" id="retro-tab-movies" href="#retro-screen-movies" aria-controls="retro-screen-movies" aria-selected="false">The Tube</a><a role="tab" id="retro-tab-game-center" href="#retro-screen-game-center" aria-controls="retro-screen-game-center" aria-selected="false">Game Center</a><a role="tab" id="retro-tab-tape-deck" href="#retro-screen-tape-deck" aria-controls="retro-screen-tape-deck" aria-selected="false">Tape Deck</a></div>
+      <figure role="tabpanel" class="retro-gallery-shot" id="retro-screen-home-wide" aria-labelledby="retro-tab-home-wide"><img src="../assets/images/retro/home-wide.webp" width="1440" height="810" loading="lazy" alt="The widescreen Retro home menu with The Tube selected"><figcaption>Retro’s split home screen on a widescreen display.</figcaption></figure><figure role="tabpanel" class="retro-gallery-shot" id="retro-screen-movies" aria-labelledby="retro-tab-movies"><img src="../assets/images/retro/movies.webp" width="1024" height="768" loading="lazy" alt="Retro’s movie shelf with cover art and a playback progress bar"><figcaption>Browse your movie collection or tune into your server’s Tube TV channels.</figcaption></figure><figure role="tabpanel" class="retro-gallery-shot" id="retro-screen-game-center" aria-labelledby="retro-tab-game-center"><img src="../assets/images/retro/game-center.webp" width="1024" height="768" loading="lazy" alt="Game Center listing systems and the number of games"><figcaption>See game counts by system and open your favorites with a controller.</figcaption></figure><figure role="tabpanel" class="retro-gallery-shot" id="retro-screen-tape-deck" aria-labelledby="retro-tab-tape-deck"><img src="../assets/images/retro/tape-deck.webp" width="1024" height="768" loading="lazy" alt="The Mixtape player with a cassette graphic and an audio visualizer"><figcaption>The Mixtape screen has an audio visualizer, queue, shuffle, and repeat.</figcaption></figure>
+    </div>
+
+    </section>
+
+    <section id="devices" class="section">
+      <div class="section-head"><h2>Pick your hardware</h2></div>
+      <div class="retro-device-grid">
+        <a href="../images/index.html#pi-images"><h3>Raspberry Pi</h3><p>Use Pi 4 with a composite CRT, or Pi 5 with HDMI.</p><span>Choose a Pi image →</span></a>
+        <a href="../images/index.html#handhelds"><h3>Handhelds</h3><p>14 Anbernic and TrimUI models with built-in Wi-Fi.</p><span>Find your model →</span></a>
+        <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Install on Steam Deck or an x86-64 Linux PC.</p><span>Get the installer →</span></a>
+      </div>
+    </section>
+
+    <section class="section retro-pairing">
+      <div class="section-intro">
+        <h2>Pair once. Watch and play.</h2>
+        <p>Tater Tube Server shares your movies, shows, music, games, and YouTube playlists. Enter one six-digit code in Retro to connect them all.</p>
+        <p>Add Tater Tube Core for optional Watch and Play recommendations, illustrated Picks, and a spoken startup greeting.</p>
         <div class="action-row">
-          <a class="button" href="../server/index.html">Explore Tater Tube Server</a>
+          <a class="button" href="../setup/index.html#pair">Pair your server</a>
+          <a class="text-link" href="../server/index.html">Explore Tater Tube Server</a>
         </div>
       </div>
-      <figure class="image-panel">
-        <img src="../assets/images/usenet.png" alt="Tater mascot for The Tube">
-        <figcaption>The Tube is the first module in the Tater Tube menu.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">What it is</span>
-        <h2>A small media station that feels like an old TV.</h2>
-        <p>Tater Tube turns a Raspberry Pi into a focused appliance. It hides the desktop, starts the app at boot, supports remotes and controllers, and keeps the interface tuned for repeat couch use.</p>
-      </div>
-      <div class="grid grid-3">
-        <article class="info-card">
-  <h3>Your favorite CRT</h3>
-  <p>Turn a Raspberry Pi 4 and a composite CRT into a dedicated VCR-style media box.</p>
-  <div class="chip-row"><span class="chip">Pi 4</span><span class="chip">NTSC + PAL</span><span class="chip">Composite</span></div>
-</article>
-
-<article class="info-card">
-  <h3>Raspberry Pi Appliance</h3>
-  <p>Flash the Pi 4 CRT image or Pi 5 HDMI image to an SD card and boot directly into the VCR-style interface.</p>
-  <div class="chip-row"><span class="chip">Pi 4 CRT</span><span class="chip">Pi 5 HDMI</span><span class="chip">Ready-to-flash</span></div>
-</article>
-
-<article class="info-card">
-  <h3>Tater Tube Server</h3>
-  <p>Run the native macOS app or Docker server for shared Tube TV channels, Discovery, local libraries, player pairing, playback history, and optional transcoding.</p>
-  <div class="chip-row"><span class="chip">Tube TV</span><span class="chip">Mac + Docker</span><span class="chip">Transcoding</span></div>
-</article>
-
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <span class="eyebrow">Modules</span>
-        <h2>Everything lives behind the same VCR-style menu.</h2>
-        <p>Each module is designed to launch cleanly from the main menu and return without showing the Linux desktop. Web Setup handles long-form configuration from a phone or computer.</p>
-      </div>
-      <div class="grid module-grid">
-        <article class="module-card">
-  <img src="../assets/images/usenet.png" alt="">
-  <h3>The Tube</h3>
-  <p>Connect to Tater Tube Server for Tube TV channels, Discovery, local movie and TV libraries, music, resume history, and server-side transcoding.</p>
-  <div class="chip-row"><span class="chip">Tube TV</span><span class="chip">Discovery + Local</span><span class="chip">Server</span></div>
-</article>
-
-<article class="module-card">
-  <img src="../assets/images/over-the-air.png" alt="">
-  <h3>Over The Air</h3>
-  <p>Direct HDHomeRun playback with no guide screen. Pick OTA and it tunes like an old TV, with up/down channel changes and a channel OSD.</p>
-  <div class="chip-row"><span class="chip">HDHomeRun</span><span class="chip">Live TV</span><span class="chip">Old-TV OSD</span></div>
-</article>
-
-<article class="module-card">
-  <img src="../assets/images/video-on-demand.png" alt="">
-  <h3>Video on Demand</h3>
-  <p>Browse Emby, Jellyfin, or Plex libraries from a VCR-style interface with resume playback, TV Mode, editable custom channels, no-repeat local commercials, and optional mid-roll breaks.</p>
-  <div class="chip-row"><span class="chip">Emby/Jellyfin</span><span class="chip">Mid-Roll</span><span class="chip">Custom Channels</span></div>
-</article>
-
-<article class="module-card">
-  <img src="../assets/images/public-access.png" alt="">
-  <h3>Public Access</h3>
-  <p>Save public YouTube playlists, browse videos from the couch, and run TV Mode with shuffled playlist channels and no-repeat local commercial categories.</p>
-  <div class="chip-row"><span class="chip">YouTube Playlists</span><span class="chip">yt-dlp</span><span class="chip">Commercials</span></div>
-</article>
-
-      </div>
-      <div class="action-row">
-        <a class="button" href="../modules/index.html">See every module</a>
-      </div>
+      <img src="../assets/images/retro/tater-picks.webp" width="1024" height="768"
+           alt="Tater’s Picks showing a movie suggestion beside a game suggestion" loading="lazy">
     </section>
     </main>
           <footer class="site-footer">
