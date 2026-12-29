@@ -74,8 +74,14 @@ MODULES = [
     {
         "title": "Game Center",
         "image": "game-center.png",
-        "text": "Browse games from your server, launch emulators or supported native ports, customize controls, and sync compatible saves.",
-        "chips": ["ROM library", "RetroArch", "Save sync"],
+        "text": "Browse games from your server, download supported ROMs and console games, and launch them from Retro. Compatible players can sync saves.",
+        "chips": ["ROM library", "Xbox games", "Xbox 360 GoD"],
+    },
+    {
+        "title": "Tater’s Picks",
+        "image": "retro/tater-picks.webp",
+        "text": "When Tater Core is linked to your server, browse illustrated Watch and Play suggestions. Supported players can hear Tater’s spoken picks.",
+        "chips": ["Watch & Play", "Generated artwork", "Optional voice"],
     },
     {
         "title": "PC Link",
@@ -103,6 +109,25 @@ IMAGE_DOWNLOADS = [
         "title": "Pi 5 HDMI Auto",
         "summary": "For modern HDMI screens. The image uses the display's preferred EDID mode.",
         "chips": ["Pi 5", "HDMI", "Auto"],
+    },
+]
+
+CONSOLE_DOWNLOADS = [
+    {
+        "key": "xbox",
+        "title": "Original Xbox",
+        "summary": "Copy the complete app folder to an Xbox apps drive and launch default.xbe. Add your own emulators to the named folders.",
+        "chips": ["Homebrew Xbox", "XBE", "ZIP"],
+        "eyebrow": "Console app",
+        "download_label": "Download Xbox ZIP",
+    },
+    {
+        "key": "xbox360",
+        "title": "Xbox 360",
+        "summary": "Copy the complete app folder to Hdd1:/Apps and launch default.xex from a homebrew dashboard. Keep the bundled companion folders together.",
+        "chips": ["Homebrew Xbox 360", "XEX", "ZIP"],
+        "eyebrow": "Console app",
+        "download_label": "Download Xbox 360 ZIP",
     },
 ]
 
@@ -284,13 +309,13 @@ def module_card(module: dict[str, object], base: str = "") -> str:
     )
 
 
-def image_download_card(image: dict[str, object]) -> str:
+def retro_download_card(image: dict[str, object]) -> str:
     chips = "".join(chip(item) for item in image.get("chips", []))
     return textwrap.dedent(
         f"""\
-        <article class="download-card" data-release-card data-release-asset="{escape(image["key"])}">
+        <article class="download-card" data-release-card data-release-asset="{escape(image["key"])}" data-download-label="{escape(image.get("download_label", "Download image"))}">
           <div>
-            <span class="eyebrow">Ready image</span>
+            <span class="eyebrow">{escape(image.get("eyebrow", "Ready image"))}</span>
             <h3>{escape(image["title"])}</h3>
             <p>{escape(image["summary"])}</p>
             <div class="chip-row">{chips}</div>
@@ -474,7 +499,7 @@ def render_privacy_page() -> str:
 def render_retro_page() -> str:
     return page_template(
         "Tater Tube Retro | Watch, listen and play",
-        "A pixel-art player for your movies, Tube TV channels, music and classic games on Raspberry Pi, handhelds, Steam Deck and Linux.",
+        "A pixel-art player for movies, Tube TV, music, and games on Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
         render_retro_body(),
         nav_key="retro",
         depth=1,
@@ -499,7 +524,7 @@ def render_modules_page() -> str:
       <div class="grid grid-3">
         {simple_card("Tube TV", "Tune into a shared schedule from Tater Tube Server. Surf channels with Up and Down, open TaterText on channel 100, or tune to channel 999 for the scrolling Tater Guide.")}
         {simple_card("Public Access TV Mode", "Turn playlists shared by the server into shuffled channels. Add playlists under Library → YouTube in the server dashboard.")}
-        {simple_card("Tater’s Picks", "With optional Tater Tube Core, get Watch and Play suggestions based on viewing and play history. Press X to hear the current suggestion.")}
+        {simple_card("Tater’s Picks", "Link optional Tater Core to the server for illustrated Watch and Play suggestions based on your viewing and game history. Voice narration is available on supported players.")}
       </div>
     </section>
     <section class="section">
@@ -520,13 +545,14 @@ def render_modules_page() -> str:
 
 
 def render_images_page() -> str:
-    cards = "\n".join(image_download_card(image) for image in IMAGE_DOWNLOADS)
+    cards = "\n".join(retro_download_card(image) for image in IMAGE_DOWNLOADS)
+    console_cards = "\n".join(retro_download_card(image) for image in CONSOLE_DOWNLOADS)
     handhelds = handheld_picker(LATEST_RELEASE, f"{RETRO_GUIDE}/HANDHELDS.md#install-and-update")
     body = f"""
     <section class="section">
       <div class="section-head">
         <h1>Get Tater Tube Retro</h1>
-        <p>Choose a ready-to-flash image for a Raspberry Pi or handheld, or install Retro on Steam Deck or an x86-64 Linux PC.</p>
+        <p>Choose an image for Raspberry Pi or handheld, an installer for Steam Deck or Linux, or an app ZIP for Xbox.</p>
       </div>
       <div class="latest-release-panel" data-latest-release>
         <div>
@@ -574,15 +600,28 @@ def render_images_page() -> str:
       <p><a class="text-link" href="{RETRO_GUIDE}/docs/STEAM-DECK-INSTALL.md">Steam Deck and Linux installation guide</a></p>
     </section>
 
+    <section class="section" id="xbox-consoles">
+      <div class="section-head">
+        <h2>Original Xbox and Xbox 360</h2>
+        <p>These apps run on homebrew-enabled consoles. Download the complete ZIP for your console and pair Retro with your Tater Tube Server.</p>
+      </div>
+      <div class="grid download-grid retro-installers">{console_cards}</div>
+      <p>Bring your own games, ROMs, and any required BIOS files. The Xbox ZIP includes empty folders for your emulators. Starting with v2.1.1, the Xbox 360 ZIP also includes Salvia for ROMs and MoonX360 for PC Link.</p>
+      <div class="action-row">
+        <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox/README.md">Original Xbox setup guide</a>
+        <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox360/README.md">Xbox 360 setup guide</a>
+      </div>
+    </section>
+
     <section class="section">
       <h2>Already installed?</h2>
-      <p>Open Settings → System → Check For Updates. Read the <a href="{RETRO_GUIDE}/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
+      <p>On Pi, handhelds, Steam Deck, and Linux, open Settings → System → Check For Updates. On Xbox and Xbox 360, open Settings → Software Update. Read the <a href="{RETRO_GUIDE}/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
       {action_link("Go to setup", "../setup/index.html")}
     </section>
     """
     return page_template(
         "Retro Downloads | Tater Tube",
-        "Download Tater Tube Retro for Raspberry Pi, supported Anbernic and TrimUI handhelds, Steam Deck, and Linux.",
+        "Download Tater Tube Retro for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
         body, nav_key="retro", depth=1, retro_section="downloads",
     )
 
@@ -765,6 +804,7 @@ def render_server_guide_page() -> str:
         {simple_card("TV Shows", "Browses by series, season, and episode while tracking the next episode and current resume point.", ["Series", "Seasons", "Continue Watching"])}
         {simple_card("Music + Folders", "Provides server albums to Tape Deck and can also preserve a source folder's directory structure.", ["Music", "Tape Deck", "Folders"])}
       </div>
+      <p>Automatic scans check new movies, shows, and albums for missing artwork and fill older gaps in small batches. Add a TMDB API key under <strong>Artwork &amp; metadata</strong> for movie and TV lookups. Give the server write access to media folders if you want it to save artwork beside the files.</p>
     </section>
 
     <section class="section" id="game-library">
@@ -772,8 +812,9 @@ def render_server_guide_page() -> str:
         <h2>Share games with Retro</h2>
         <p>In <strong>Library → Game library</strong>, select a ROM folder and optional BIOS folder, then choose <strong>Save and scan</strong>. Match the system folder once, including when each game has its own subfolder.</p>
         <p>Under <strong>Scanning &amp; covers</strong>, turn on Libretro lookup and download missing covers to save box art in each system’s Tater Tube folder. That folder needs to be writable. Retro downloads games and can sync compatible saves through the server.</p>
+        <p>Game Library also recognizes original Xbox ISO, XISO, CSO, and CCI files, plus Xbox 360 Games on Demand and Arcade packages. Console players can download supported games from the server. TaterPak can package complete Xbox 360 GoD sets; eligible ISOs are converted to GoD before packing when the converter is available.</p>
       </div>
-      {action_link("Game Library guide", f"{SERVER_GITHUB_REPO}#game-library", secondary=True)}
+      {action_link("Game Library guide", f"{SERVER_GITHUB_REPO}/blob/main/docs/GAME-LIBRARY.md", secondary=True)}
     </section>
 
     <section class="section" id="youtube">
@@ -788,12 +829,12 @@ def render_server_guide_page() -> str:
       <div class="section-head">
         <span class="eyebrow">Dashboard + Activity</span>
         <h2>See what every player is doing.</h2>
-        <p>The dashboard shows paired players and active streams. Activity keeps playback history for Tube TV, Stream, and Local with the player name, media title, time, duration, progress, and direct, software, or hardware-transcode details.</p>
+        <p>The dashboard shows paired players, active streams, and recent game activity. Queue → Playback activity keeps video and game history together. Video rows show watch progress and conversion details; game rows show the player and time played.</p>
       </div>
       <div class="grid grid-3">
         {simple_card("Named Players", "Name each paired box for its room, then rename or revoke it from the server.", ["PIN Pairing", "Friendly Names"])}
         {simple_card("Active Streams", "See each player’s title and current progress. When a seek preview is available, it updates along with playback.", ["Now Playing", "Seek Previews"])}
-        {simple_card("Playback Activity", "Review completed and interrupted local, Tube TV, and Newznab playback in one VCR-themed history view.", ["History", "Player", "HW Engine"])}
+        {simple_card("Playback Activity", "Review local, Tube TV, Newznab, and game sessions in one history view. Filter Games to see play time instead of video progress.", ["Videos", "Games", "Play time"])}
       </div>
     </section>
 
@@ -802,6 +843,7 @@ def render_server_guide_page() -> str:
         <span class="eyebrow">Hardware acceleration</span>
         <h2>Give Docker the GPU access it needs.</h2>
         <p>Direct-play titles do not need transcoding, but incompatible media, Tube TV, and AI processing depend on the server seeing the correct hardware. Recreate the container after changing these settings.</p>
+        <p>For original Xbox and Xbox 360, the server prepares Xvid video for console playback. It also converts detected HDR movies, episodes, and Tube TV segments to SDR. Keep FFmpeg available to the server; see the <a href="{SERVER_GITHUB_REPO}/blob/main/docs/SERVER-GUIDE.md#console-hdr-playback">console video guide</a>.</p>
       </div>
       <div class="grid grid-2 hardware-platform-grid">
         <article class="hardware-platform-card">
@@ -887,7 +929,29 @@ def render_setup_page() -> str:
         <a href="../images/index.html#pi-images"><h3>Raspberry Pi</h3><p>Flash the image for your display. Choose NTSC or PAL on composite Pi 4, or HDMI Auto on Pi 5.</p><span>Pi downloads →</span></a>
         <a href="../images/index.html#handhelds"><h3>Handhelds</h3><p>Use the image for your exact model. Follow first-boot setup and connect to Wi-Fi.</p><span>Handheld downloads →</span></a>
         <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Use the installer for Steam Deck or x86-64 Linux. On Steam Deck, install in Desktop Mode.</p><span>Desktop installers →</span></a>
+        <a href="../images/index.html#xbox-consoles"><h3>Original Xbox</h3><p>Copy the app to an Xbox apps drive, then launch default.xbe.</p><span>Xbox download →</span></a>
+        <a href="../images/index.html#xbox-consoles"><h3>Xbox 360</h3><p>Copy the complete app to Hdd1:/Apps and launch it from a homebrew dashboard.</p><span>Xbox 360 download →</span></a>
       </div>
+    </section>
+
+    <section class="section" id="xbox-consoles">
+      <div class="section-head">
+        <h2>Set up Retro on Xbox</h2>
+        <p>Download the complete ZIP for your console. Keep the folders and files beside the launcher when copying or updating Retro.</p>
+      </div>
+      <div class="retro-device-grid retro-installers">
+        <article class="retro-download-panel">
+          <h3>Original Xbox</h3>
+          <p>Copy <code>Tater-Tube-Retro-Xbox</code> to <code>E:\\apps</code> or an apps folder on F: or G:, then launch <code>default.xbe</code>. Add your own emulators to the empty, named folders in the app. The ZIP also includes the Sunshine PC Link client.</p>
+          <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox/README.md">Xbox installation and emulator guide →</a>
+        </article>
+        <article class="retro-download-panel">
+          <h3>Xbox 360</h3>
+          <p>Copy <code>Tater-Tube-Retro-Xbox360</code> to <code>Hdd1:/Apps</code>, then launch <code>default.xex</code> from a homebrew dashboard. Keep the Guide plugin and any bundled Salvia and MoonX360 folders beside Retro.</p>
+          <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox360/README.md">Xbox 360 installation and games guide →</a>
+        </article>
+      </div>
+      <p>After first launch, enter your server address and pair with a six-digit code. Game Center can download supported games and ROMs from your server. Xbox 360 also lists installed Games on Demand, Arcade, and Indie titles.</p>
     </section>
 
     <section class="section" id="pair">
@@ -910,7 +974,8 @@ def render_setup_page() -> str:
     <section class="section retro-pairing">
       <div class="section-intro">
         <h2>Update from inside Retro</h2>
-        <p>Open <strong>Settings → System → Check For Updates</strong> on Pi, handheld, Steam Deck or Linux.</p>
+        <p>Open <strong>Settings → System → Check For Updates</strong> on Pi, handhelds, Steam Deck, or Linux. On Xbox or Xbox 360, use <strong>Settings → Software Update</strong>. The console apps check for GitHub updates in the background and show an update notice by the clock.</p>
+        <p>For the first Xbox or Xbox 360 install, copy the complete ZIP. A console software update replaces Retro and its plugin where applicable; companion app folders may need to be copied from a newer ZIP separately.</p>
         <p>If you’re upgrading from 1.x, add those libraries and playlists to the server first. Local and RetroNAS saves stay in their original locations. See the upgrade guide for the new Steam installer and save details.</p>
         <a class="text-link" href="{RETRO_GUIDE}/README.md#upgrading-to-20">Read the Retro 2.0 upgrade guide</a>
       </div>
@@ -919,7 +984,7 @@ def render_setup_page() -> str:
     """
     return page_template(
         "Retro Setup | Tater Tube",
-        "Install, pair and update Tater Tube Retro on Pi, handhelds, Steam Deck and Linux.",
+        "Install, pair and update Tater Tube Retro on Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
         body, nav_key="retro", depth=1, retro_section="setup",
     )
 

@@ -81,7 +81,7 @@ def render_retro_body() -> str:
             <a class="button button-secondary" href="#screens">See the screens</a>
           </div>
           <ul class="retro-platforms" aria-label="Supported platforms">
-            <li>Raspberry Pi</li><li>Handhelds</li><li>Steam Deck</li><li>Linux</li>
+            <li>Raspberry Pi</li><li>Handhelds</li><li>Steam Deck</li><li>Linux</li><li>Original Xbox</li><li>Xbox 360</li>
           </ul>
         </div>
         <figure class="retro-crt">
@@ -110,6 +110,8 @@ def render_retro_body() -> str:
         <a href="../images/index.html#pi-images"><h3>Raspberry Pi</h3><p>Use Pi 4 with a composite CRT, or Pi 5 with HDMI.</p><span>Choose a Pi image →</span></a>
         <a href="../images/index.html#handhelds"><h3>Handhelds</h3><p>14 Anbernic and TrimUI models with built-in Wi-Fi.</p><span>Find your model →</span></a>
         <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Install on Steam Deck or an x86-64 Linux PC.</p><span>Get the installer →</span></a>
+        <a href="../images/index.html#xbox-consoles"><h3>Original Xbox</h3><p>Run Retro from your hard drive, with movies, music, live TV, and Game Center.</p><span>Get the Xbox app →</span></a>
+        <a href="../images/index.html#xbox-consoles"><h3>Xbox 360</h3><p>Run Retro as a homebrew dashboard, with GoD games, Arcade titles, and ROMs.</p><span>Get the Xbox 360 app →</span></a>
       </div>
     </section>
 

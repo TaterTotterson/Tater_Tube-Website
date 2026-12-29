@@ -115,6 +115,8 @@
         "crt-ntsc": /crt-ntsc\.img\.xz$/i,
         "crt-pal": /crt-pal\.img\.xz$/i,
         "pi5-hdmi-auto": /pi5-hdmi-auto\.img\.xz$/i,
+        xbox: /^Tater-Tube-Retro-v\d+\.\d+\.\d+-xbox\.zip$/i,
+        xbox360: /^Tater-Tube-Retro-v\d+\.\d+\.\d+-xbox360\.zip$/i,
       },
     },
     "TaterTotterson/tater-tube-server": {
@@ -255,7 +257,7 @@
         if (size) size.textContent = formatBytes(asset.size);
         if (downloadLink) {
           downloadLink.href = asset.browser_download_url;
-          downloadLink.textContent = config.downloadText;
+          downloadLink.textContent = card.getAttribute("data-download-label") || config.downloadText;
         }
       });
     } catch (error) {

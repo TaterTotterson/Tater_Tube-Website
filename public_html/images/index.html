@@ -3,11 +3,11 @@
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Download Tater Tube Retro for Raspberry Pi, supported Anbernic and TrimUI handhelds, Steam Deck, and Linux.">
+          <meta name="description" content="Download Tater Tube Retro for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.">
           <meta name="theme-color" content="#15101a">
           <meta property="og:type" content="website">
           <meta property="og:title" content="Retro Downloads | Tater Tube">
-          <meta property="og:description" content="Download Tater Tube Retro for Raspberry Pi, supported Anbernic and TrimUI handhelds, Steam Deck, and Linux.">
+          <meta property="og:description" content="Download Tater Tube Retro for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.">
           <meta property="og:image" content="https://tatertube.tv/assets/images/retro/boot.webp">
           <meta name="twitter:card" content="summary_large_image">
           <title>Retro Downloads | Tater Tube</title>
@@ -15,7 +15,7 @@
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
           <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b"><link rel="stylesheet" href="../assets/retro.css?v=5e0778d369cc">
-          <script src="../assets/site.js?v=0846482bfebc" defer></script>
+          <script src="../assets/site.js?v=4c23ab9d6d9f" defer></script>
         </head>
         <body class="retro-page redesigned-page" data-page="retro">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -32,7 +32,7 @@
     <section class="section">
       <div class="section-head">
         <h1>Get Tater Tube Retro</h1>
-        <p>Choose a ready-to-flash image for a Raspberry Pi or handheld, or install Retro on Steam Deck or an x86-64 Linux PC.</p>
+        <p>Choose an image for Raspberry Pi or handheld, an installer for Steam Deck or Linux, or an app ZIP for Xbox.</p>
       </div>
       <div class="latest-release-panel" data-latest-release>
         <div>
@@ -49,7 +49,7 @@
         <h2>Raspberry Pi</h2>
         <p>Choose the image for your display. Back up the SD card before writing it with Raspberry Pi Imager or balenaEtcher.</p>
       </div>
-      <div class="grid download-grid"><article class="download-card" data-release-card data-release-asset="crt-ntsc">
+      <div class="grid download-grid"><article class="download-card" data-release-card data-release-asset="crt-ntsc" data-download-label="Download image">
   <div>
     <span class="eyebrow">Ready image</span>
     <h3>Pi 4 NTSC Composite</h3>
@@ -76,7 +76,7 @@
   </div>
 </article>
 
-<article class="download-card" data-release-card data-release-asset="crt-pal">
+<article class="download-card" data-release-card data-release-asset="crt-pal" data-download-label="Download image">
   <div>
     <span class="eyebrow">Ready image</span>
     <h3>Pi 4 PAL Composite</h3>
@@ -103,7 +103,7 @@
   </div>
 </article>
 
-<article class="download-card" data-release-card data-release-asset="pi5-hdmi-auto">
+<article class="download-card" data-release-card data-release-asset="pi5-hdmi-auto" data-download-label="Download image">
   <div>
     <span class="eyebrow">Ready image</span>
     <h3>Pi 5 HDMI Auto</h3>
@@ -175,9 +175,75 @@
       <p><a class="text-link" href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/docs/STEAM-DECK-INSTALL.md">Steam Deck and Linux installation guide</a></p>
     </section>
 
+    <section class="section" id="xbox-consoles">
+      <div class="section-head">
+        <h2>Original Xbox and Xbox 360</h2>
+        <p>These apps run on homebrew-enabled consoles. Download the complete ZIP for your console and pair Retro with your Tater Tube Server.</p>
+      </div>
+      <div class="grid download-grid retro-installers"><article class="download-card" data-release-card data-release-asset="xbox" data-download-label="Download Xbox ZIP">
+  <div>
+    <span class="eyebrow">Console app</span>
+    <h3>Original Xbox</h3>
+    <p>Copy the complete app folder to an Xbox apps drive and launch default.xbe. Add your own emulators to the named folders.</p>
+    <div class="chip-row"><span class="chip">Homebrew Xbox</span><span class="chip">XBE</span><span class="chip">ZIP</span></div>
+  </div>
+  <dl class="download-meta">
+    <div>
+      <dt>Version</dt>
+      <dd data-release-version>Latest</dd>
+    </div>
+    <div>
+      <dt>File</dt>
+      <dd data-release-file>Checking latest release...</dd>
+    </div>
+    <div>
+      <dt>Size</dt>
+      <dd data-release-size>--</dd>
+    </div>
+  </dl>
+  <div class="release-actions">
+    <a class="button" href="https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest" target="_blank" rel="noreferrer" data-download-link>Open latest release</a>
+    <a class="button button-secondary" href="https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest" target="_blank" rel="noreferrer" data-release-card-link>Release notes</a>
+  </div>
+</article>
+
+<article class="download-card" data-release-card data-release-asset="xbox360" data-download-label="Download Xbox 360 ZIP">
+  <div>
+    <span class="eyebrow">Console app</span>
+    <h3>Xbox 360</h3>
+    <p>Copy the complete app folder to Hdd1:/Apps and launch default.xex from a homebrew dashboard. Keep the bundled companion folders together.</p>
+    <div class="chip-row"><span class="chip">Homebrew Xbox 360</span><span class="chip">XEX</span><span class="chip">ZIP</span></div>
+  </div>
+  <dl class="download-meta">
+    <div>
+      <dt>Version</dt>
+      <dd data-release-version>Latest</dd>
+    </div>
+    <div>
+      <dt>File</dt>
+      <dd data-release-file>Checking latest release...</dd>
+    </div>
+    <div>
+      <dt>Size</dt>
+      <dd data-release-size>--</dd>
+    </div>
+  </dl>
+  <div class="release-actions">
+    <a class="button" href="https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest" target="_blank" rel="noreferrer" data-download-link>Open latest release</a>
+    <a class="button button-secondary" href="https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest" target="_blank" rel="noreferrer" data-release-card-link>Release notes</a>
+  </div>
+</article>
+</div>
+      <p>Bring your own games, ROMs, and any required BIOS files. The Xbox ZIP includes empty folders for your emulators. Starting with v2.1.1, the Xbox 360 ZIP also includes Salvia for ROMs and MoonX360 for PC Link.</p>
+      <div class="action-row">
+        <a class="text-link" href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/xbox/README.md">Original Xbox setup guide</a>
+        <a class="text-link" href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/xbox360/README.md">Xbox 360 setup guide</a>
+      </div>
+    </section>
+
     <section class="section">
       <h2>Already installed?</h2>
-      <p>Open Settings → System → Check For Updates. Read the <a href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
+      <p>On Pi, handhelds, Steam Deck, and Linux, open Settings → System → Check For Updates. On Xbox and Xbox 360, open Settings → Software Update. Read the <a href="https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
       <a class="button" href="../setup/index.html">Go to setup</a>
     </section>
     </main>

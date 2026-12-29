@@ -15,7 +15,7 @@
           <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="../assets/site.css?v=2bd6d4a77c6c">
           <link rel="stylesheet" href="../assets/refresh.css?v=97168253bf1b">
-          <script src="../assets/site.js?v=0846482bfebc" defer></script>
+          <script src="../assets/site.js?v=4c23ab9d6d9f" defer></script>
         </head>
         <body class="modern-page redesigned-page" data-page="server">
           <a class="skip-link" href="#main-content">Skip to content</a>
@@ -262,6 +262,7 @@
 </article>
 
       </div>
+      <p>Automatic scans check new movies, shows, and albums for missing artwork and fill older gaps in small batches. Add a TMDB API key under <strong>Artwork &amp; metadata</strong> for movie and TV lookups. Give the server write access to media folders if you want it to save artwork beside the files.</p>
     </section>
 
     <section class="section" id="game-library">
@@ -269,8 +270,9 @@
         <h2>Share games with Retro</h2>
         <p>In <strong>Library → Game library</strong>, select a ROM folder and optional BIOS folder, then choose <strong>Save and scan</strong>. Match the system folder once, including when each game has its own subfolder.</p>
         <p>Under <strong>Scanning &amp; covers</strong>, turn on Libretro lookup and download missing covers to save box art in each system’s Tater Tube folder. That folder needs to be writable. Retro downloads games and can sync compatible saves through the server.</p>
+        <p>Game Library also recognizes original Xbox ISO, XISO, CSO, and CCI files, plus Xbox 360 Games on Demand and Arcade packages. Console players can download supported games from the server. TaterPak can package complete Xbox 360 GoD sets; eligible ISOs are converted to GoD before packing when the converter is available.</p>
       </div>
-      <a class="button button-secondary" href="https://github.com/TaterTotterson/tater-tube-server#game-library">Game Library guide</a>
+      <a class="button button-secondary" href="https://github.com/TaterTotterson/tater-tube-server/blob/main/docs/GAME-LIBRARY.md">Game Library guide</a>
     </section>
 
     <section class="section" id="youtube">
@@ -285,7 +287,7 @@
       <div class="section-head">
         <span class="eyebrow">Dashboard + Activity</span>
         <h2>See what every player is doing.</h2>
-        <p>The dashboard shows paired players and active streams. Activity keeps playback history for Tube TV, Stream, and Local with the player name, media title, time, duration, progress, and direct, software, or hardware-transcode details.</p>
+        <p>The dashboard shows paired players, active streams, and recent game activity. Queue → Playback activity keeps video and game history together. Video rows show watch progress and conversion details; game rows show the player and time played.</p>
       </div>
       <div class="grid grid-3">
         <article class="info-card">
@@ -302,8 +304,8 @@
 
         <article class="info-card">
   <h3>Playback Activity</h3>
-  <p>Review completed and interrupted local, Tube TV, and Newznab playback in one VCR-themed history view.</p>
-  <div class="chip-row"><span class="chip">History</span><span class="chip">Player</span><span class="chip">HW Engine</span></div>
+  <p>Review local, Tube TV, Newznab, and game sessions in one history view. Filter Games to see play time instead of video progress.</p>
+  <div class="chip-row"><span class="chip">Videos</span><span class="chip">Games</span><span class="chip">Play time</span></div>
 </article>
 
       </div>
@@ -314,6 +316,7 @@
         <span class="eyebrow">Hardware acceleration</span>
         <h2>Give Docker the GPU access it needs.</h2>
         <p>Direct-play titles do not need transcoding, but incompatible media, Tube TV, and AI processing depend on the server seeing the correct hardware. Recreate the container after changing these settings.</p>
+        <p>For original Xbox and Xbox 360, the server prepares Xvid video for console playback. It also converts detected HDR movies, episodes, and Tube TV segments to SDR. Keep FFmpeg available to the server; see the <a href="https://github.com/TaterTotterson/tater-tube-server/blob/main/docs/SERVER-GUIDE.md#console-hdr-playback">console video guide</a>.</p>
       </div>
       <div class="grid grid-2 hardware-platform-grid">
         <article class="hardware-platform-card">
