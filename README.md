@@ -1,6 +1,6 @@
 # Tater Tube Website
 
-Static website for Tater Tube Server, Player, and Retro. The homepage and modern products share the Tater visual style. Retro has a CRT-inspired section with screenshots, downloads, and setup guides for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.
+Static website for Tater Tube Server, Player, and Retro. The homepage and modern products share the Tater visual style. Retro has a CRT-inspired section with screenshots, downloads, and setup guides for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, Xbox 360, and Nintendo Switch.
 
 The generated site lives in `public_html`.
 
@@ -13,7 +13,7 @@ The generated site lives in `public_html`.
 
 The normal Python update/build workflow is unchanged. Edit the generator or content module rather than generated HTML so later updates preserve your changes. CSS and JavaScript URLs use content hashes to refresh browser caches after a rebuild.
 
-The Retro download picker reads the latest published GitHub release, including the Xbox and Xbox 360 installer ZIPs. Actual Retro screenshots in `public_html/assets/images/retro` come from the app’s UI tests with sample content.
+The Retro download picker reads the latest published GitHub release, including the Xbox, Xbox 360, and Switch ZIPs. Actual Retro screenshots in `public_html/assets/images/retro` come from the app’s UI tests with sample content.
 
 Nunito is self-hosted under `public_html/assets/fonts` with its OFL license. No frontend package installation or Node build is needed.
 

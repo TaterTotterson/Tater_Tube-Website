@@ -20,6 +20,14 @@ Use the [Steam Deck or Linux installer](../images/index.html#steam-linux). Steam
 bash install-steam-deck.sh --no-add-to-steam
 ```
 
+## Original Xbox and Xbox 360
+
+Download the complete [console ZIP](../images/index.html#xbox-consoles). Copy the app folder to your console’s apps drive and launch its XBE or XEX. The [original Xbox guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/xbox/README.md#get-started) and [Xbox 360 guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/xbox360/README.md#get-started) cover emulators, games, and optional Guide features.
+
+## Nintendo Switch
+
+On a homebrew-enabled original Switch, Switch Lite, or Switch OLED, download the [Switch ZIP](../images/index.html#nintendo-switch) and extract it to the SD card root. Launch Retro from the homebrew menu. The complete [Switch guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/switch/README.md#get-started) explains game and ROM installs, optional Game Activity, Boot Logo, and Boot to Retro.
+
 ## Pair and update
 
-Follow the [pairing instructions](../setup/index.html#pair) to share your server libraries. For normal updates, open **Settings → System → Check For Updates**. Check the [upstream installation guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/INSTALL.md) for display and device details.
+Follow the [pairing instructions](../setup/index.html#pair) to share your server libraries. For normal updates, open **Settings → System → Check For Updates** on Pi, handhelds, Steam Deck, or Linux, or **Settings → Software Update** on Xbox, Xbox 360, or Switch. [Sync Offline](../setup/index.html#offline) prepares downloads for use away from your server. Check the [upstream installation guide](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/INSTALL.md) for display and device details.

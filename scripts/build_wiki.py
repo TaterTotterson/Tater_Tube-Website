@@ -75,7 +75,7 @@ MODULES = [
         "title": "Game Center",
         "image": "game-center.png",
         "text": "Browse games from your server, download supported ROMs and console games, and launch them from Retro. Compatible players can sync saves.",
-        "chips": ["ROM library", "Xbox games", "Xbox 360 GoD"],
+        "chips": ["ROM library", "Xbox games", "Xbox 360 GoD", "Switch games"],
     },
     {
         "title": "Tater’s Picks",
@@ -130,6 +130,15 @@ CONSOLE_DOWNLOADS = [
         "download_label": "Download Xbox 360 ZIP",
     },
 ]
+
+SWITCH_DOWNLOAD = {
+    "key": "switch",
+    "title": "Nintendo Switch",
+    "summary": "Extract the complete ZIP to the SD card root, then launch Retro from the homebrew menu. Includes the app and selected RetroArch cores.",
+    "chips": ["Original Switch / Lite / OLED", "Homebrew", "ZIP"],
+    "eyebrow": "Switch app",
+    "download_label": "Download Switch ZIP",
+}
 
 def escape(value: object) -> str:
     return html.escape(str(value), quote=True)
@@ -499,7 +508,7 @@ def render_privacy_page() -> str:
 def render_retro_page() -> str:
     return page_template(
         "Tater Tube Retro | Watch, listen and play",
-        "A pixel-art player for movies, Tube TV, music, and games on Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
+        "A pixel-art player for movies, Tube TV, music, and games on Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, Xbox 360, and Nintendo Switch.",
         render_retro_body(),
         nav_key="retro",
         depth=1,
@@ -527,6 +536,14 @@ def render_modules_page() -> str:
         {simple_card("Tater’s Picks", "Link optional Tater Core to the server for illustrated Watch and Play suggestions based on your viewing and game history. Voice narration is available on supported players.")}
       </div>
     </section>
+    <section class="section" id="offline">
+      <div class="section-head">
+        <h2>Take movies, episodes, and games offline</h2>
+        <p>Open Settings → Sync Offline to choose items, then press Y to download or install them with progress. Offline Library shows only videos and games already on that device, grouped under The Tube and Game Center.</p>
+      </div>
+      <p>When the server returns, Retro sends saved watch progress and play history. Clearing offline data removes downloaded videos and selections; it keeps installed games and saves.</p>
+      <a class="text-link" href="../setup/index.html#offline">Set up offline sync →</a>
+    </section>
     <section class="section">
       <div class="section-head"><h2>Set up your controller</h2>
         <p>Test and remap controls under Settings → Gamepad → Controller Setup. In Game Center, select a system or game and press the button beside Controls to change how the D-pad and stick work.</p>
@@ -547,12 +564,13 @@ def render_modules_page() -> str:
 def render_images_page() -> str:
     cards = "\n".join(retro_download_card(image) for image in IMAGE_DOWNLOADS)
     console_cards = "\n".join(retro_download_card(image) for image in CONSOLE_DOWNLOADS)
+    switch_card = retro_download_card(SWITCH_DOWNLOAD)
     handhelds = handheld_picker(LATEST_RELEASE, f"{RETRO_GUIDE}/HANDHELDS.md#install-and-update")
     body = f"""
     <section class="section">
       <div class="section-head">
         <h1>Get Tater Tube Retro</h1>
-        <p>Choose an image for Raspberry Pi or handheld, an installer for Steam Deck or Linux, or an app ZIP for Xbox.</p>
+        <p>Choose an image for Raspberry Pi or handheld, an installer for Steam Deck or Linux, or an app ZIP for Xbox or Switch.</p>
       </div>
       <div class="latest-release-panel" data-latest-release>
         <div>
@@ -606,22 +624,32 @@ def render_images_page() -> str:
         <p>These apps run on homebrew-enabled consoles. Download the complete ZIP for your console and pair Retro with your Tater Tube Server.</p>
       </div>
       <div class="grid download-grid retro-installers">{console_cards}</div>
-      <p>Bring your own games, ROMs, and any required BIOS files. The Xbox ZIP includes empty folders for your emulators. Starting with v2.1.1, the Xbox 360 ZIP also includes Salvia for ROMs and MoonX360 for PC Link.</p>
+      <p>Bring your own games, ROMs, and any required BIOS files. The Xbox ZIP includes empty folders for your emulators. The Xbox 360 ZIP includes Salvia for ROMs and MoonX360 for PC Link.</p>
       <div class="action-row">
         <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox/README.md">Original Xbox setup guide</a>
         <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox360/README.md">Xbox 360 setup guide</a>
       </div>
     </section>
 
+    <section class="section" id="nintendo-switch">
+      <div class="section-head">
+        <h2>Nintendo Switch</h2>
+        <p>For a homebrew-enabled original Switch, Switch Lite, or Switch OLED. Download the complete ZIP and extract it to the root of the SD card.</p>
+      </div>
+      <div class="grid download-grid retro-installers">{switch_card}</div>
+      <p>Launch Retro from the homebrew menu, then pair your server. Switch games and classic ROMs use Game Center; selected RetroArch cores are included. Games, ROMs, and BIOS files come from your own collection.</p>
+      <a class="text-link" href="{RETRO_GUIDE}/platforms/switch/README.md#get-started">Nintendo Switch setup guide →</a>
+    </section>
+
     <section class="section">
       <h2>Already installed?</h2>
-      <p>On Pi, handhelds, Steam Deck, and Linux, open Settings → System → Check For Updates. On Xbox and Xbox 360, open Settings → Software Update. Read the <a href="{RETRO_GUIDE}/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
+      <p>On Pi, handhelds, Steam Deck, and Linux, open Settings → System → Check For Updates. On Xbox, Xbox 360, and Switch, open Settings → Software Update. Read the <a href="{RETRO_GUIDE}/README.md#upgrading-to-20">Retro 2.0 upgrade guide</a> if you’re coming from 1.x.</p>
       {action_link("Go to setup", "../setup/index.html")}
     </section>
     """
     return page_template(
         "Retro Downloads | Tater Tube",
-        "Download Tater Tube Retro for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
+        "Download Tater Tube Retro for Raspberry Pi, handhelds, Steam Deck, Linux, original Xbox, Xbox 360, and Nintendo Switch.",
         body, nav_key="retro", depth=1, retro_section="downloads",
     )
 
@@ -931,7 +959,22 @@ def render_setup_page() -> str:
         <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Use the installer for Steam Deck or x86-64 Linux. On Steam Deck, install in Desktop Mode.</p><span>Desktop installers →</span></a>
         <a href="../images/index.html#xbox-consoles"><h3>Original Xbox</h3><p>Copy the app to an Xbox apps drive, then launch default.xbe.</p><span>Xbox download →</span></a>
         <a href="../images/index.html#xbox-consoles"><h3>Xbox 360</h3><p>Copy the complete app to Hdd1:/Apps and launch it from a homebrew dashboard.</p><span>Xbox 360 download →</span></a>
+        <a href="../images/index.html#nintendo-switch"><h3>Nintendo Switch</h3><p>Extract the ZIP to the SD card and start Retro from the homebrew menu.</p><span>Switch download →</span></a>
       </div>
+    </section>
+
+    <section class="section" id="nintendo-switch">
+      <div class="section-head">
+        <h2>Set up Retro on Nintendo Switch</h2>
+        <p>Use a homebrew-enabled original Switch, Switch Lite, or Switch OLED.</p>
+      </div>
+      <ol class="setup-steps">
+        <li>Download the complete Switch ZIP and extract it to the root of your SD card. It includes Retro and selected RetroArch cores.</li>
+        <li>Open <code>sdmc:/switch/tater-tube-retro/tater-tube-retro-switch.nro</code> from the homebrew menu and pair your server.</li>
+        <li>Use Game Center for your own Switch games and ROMs. In Settings, you can optionally turn on Game Activity, Boot Logo, or Boot to Retro.</li>
+      </ol>
+      <p><strong>Boot to Retro</strong> replaces the Switch HOME menu only when you enable it. To return to the normal HOME menu, turn Boot to Retro Off in Retro’s Settings and fully restart the Switch.</p>
+      <a class="text-link" href="{RETRO_GUIDE}/platforms/switch/README.md#get-started">Read the full Switch guide →</a>
     </section>
 
     <section class="section" id="xbox-consoles">
@@ -947,11 +990,25 @@ def render_setup_page() -> str:
         </article>
         <article class="retro-download-panel">
           <h3>Xbox 360</h3>
-          <p>Copy <code>Tater-Tube-Retro-Xbox360</code> to <code>Hdd1:/Apps</code>, then launch <code>default.xex</code> from a homebrew dashboard. Keep the Guide plugin and any bundled Salvia and MoonX360 folders beside Retro.</p>
+          <p>Copy <code>Tater-Tube-Retro-Xbox360</code> to <code>Hdd1:/Apps</code>, then launch <code>default.xex</code> from a homebrew dashboard. Keep the bundled Salvia and MoonX360 folders beside Retro. Tater Guide is optional in Settings.</p>
           <a class="text-link" href="{RETRO_GUIDE}/platforms/xbox360/README.md">Xbox 360 installation and games guide →</a>
         </article>
       </div>
-      <p>After first launch, enter your server address and pair with a six-digit code. Game Center can download supported games and ROMs from your server. Xbox 360 also lists installed Games on Demand, Arcade, and Indie titles.</p>
+      <p>After first launch, enter your server address and pair with a six-digit code. Game Center can download supported games and ROMs from your server. Xbox 360 also lists installed Games on Demand, Arcade, and Indie titles. On both Xbox consoles, Settings → Install Drive lets you choose where new native games go; Automatic remains the default.</p>
+    </section>
+
+    <section class="section" id="offline">
+      <div class="section-head">
+        <h2>Sync for offline use</h2>
+        <p>Offline Library and Sync Offline are in Settings on every Retro device.</p>
+      </div>
+      <ol class="setup-steps">
+        <li>While connected to your server, open <strong>Settings → Sync Offline</strong>. Select the movies, individual episodes, games, or ROMs you want to keep.</li>
+        <li>Press <strong>Y → Sync selected</strong>. Retro shows progress while the server prepares videos and the device downloads or installs each item.</li>
+        <li>Open <strong>Settings → Offline Library</strong> when you are away from the server. The Tube shows downloaded movies and episodes; Game Center shows installed games. Empty systems, shows, and seasons stay hidden.</li>
+      </ol>
+      <p>Watch progress and game play history saved offline are sent when the server reconnects. On the main Sync Offline screen, press <strong>X → Clear offline data</strong> to remove downloaded videos and clear selections after confirmation. Installed games and saves stay on the device. Retro’s usual game cleanup may remove its oldest played installs later if space is needed.</p>
+      <a class="text-link" href="{RETRO_GUIDE}/README.md#games-and-storage">Read the full Offline Library guide →</a>
     </section>
 
     <section class="section" id="pair">
@@ -974,8 +1031,8 @@ def render_setup_page() -> str:
     <section class="section retro-pairing">
       <div class="section-intro">
         <h2>Update from inside Retro</h2>
-        <p>Open <strong>Settings → System → Check For Updates</strong> on Pi, handhelds, Steam Deck, or Linux. On Xbox or Xbox 360, use <strong>Settings → Software Update</strong>. The console apps check for GitHub updates in the background and show an update notice by the clock.</p>
-        <p>For the first Xbox or Xbox 360 install, copy the complete ZIP. A console software update replaces Retro and its plugin where applicable; companion app folders may need to be copied from a newer ZIP separately.</p>
+        <p>Open <strong>Settings → System → Check For Updates</strong> on Pi, handhelds, Steam Deck, or Linux. On Xbox, Xbox 360, or Switch, use <strong>Settings → Software Update</strong>. Retro checks for GitHub updates in the background and shows an update notice by the clock.</p>
+        <p>For the first console install, copy the complete ZIP. On Switch, GitHub updates refresh Retro and any optional support you have enabled. On Xbox and Xbox 360, companion app folders may need to be copied from a newer ZIP separately.</p>
         <p>If you’re upgrading from 1.x, add those libraries and playlists to the server first. Local and RetroNAS saves stay in their original locations. See the upgrade guide for the new Steam installer and save details.</p>
         <a class="text-link" href="{RETRO_GUIDE}/README.md#upgrading-to-20">Read the Retro 2.0 upgrade guide</a>
       </div>
@@ -984,7 +1041,7 @@ def render_setup_page() -> str:
     """
     return page_template(
         "Retro Setup | Tater Tube",
-        "Install, pair and update Tater Tube Retro on Pi, handhelds, Steam Deck, Linux, original Xbox, and Xbox 360.",
+        "Install, pair and update Tater Tube Retro on Pi, handhelds, Steam Deck, Linux, original Xbox, Xbox 360, and Nintendo Switch.",
         body, nav_key="retro", depth=1, retro_section="setup",
     )
 

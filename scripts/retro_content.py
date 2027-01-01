@@ -81,7 +81,7 @@ def render_retro_body() -> str:
             <a class="button button-secondary" href="#screens">See the screens</a>
           </div>
           <ul class="retro-platforms" aria-label="Supported platforms">
-            <li>Raspberry Pi</li><li>Handhelds</li><li>Steam Deck</li><li>Linux</li><li>Original Xbox</li><li>Xbox 360</li>
+            <li>Raspberry Pi</li><li>Handhelds</li><li>Steam Deck</li><li>Linux</li><li>Original Xbox</li><li>Xbox 360</li><li>Nintendo Switch</li>
           </ul>
         </div>
         <figure class="retro-crt">
@@ -112,7 +112,21 @@ def render_retro_body() -> str:
         <a href="../images/index.html#steam-linux"><h3>Steam Deck &amp; Linux</h3><p>Install on Steam Deck or an x86-64 Linux PC.</p><span>Get the installer →</span></a>
         <a href="../images/index.html#xbox-consoles"><h3>Original Xbox</h3><p>Run Retro from your hard drive, with movies, music, live TV, and Game Center.</p><span>Get the Xbox app →</span></a>
         <a href="../images/index.html#xbox-consoles"><h3>Xbox 360</h3><p>Run Retro as a homebrew dashboard, with GoD games, Arcade titles, and ROMs.</p><span>Get the Xbox 360 app →</span></a>
+        <a href="../images/index.html#nintendo-switch"><h3>Nintendo Switch</h3><p>Play your server’s media, Switch games, and classic ROMs on a homebrew-enabled Switch.</p><span>Get the Switch app →</span></a>
       </div>
+    </section>
+
+    <section class="section" id="offline">
+      <div class="section-head">
+        <h2>Take your library offline</h2>
+        <p>In Settings → Sync Offline, choose movies, episodes, and games. Press Y to download or install your picks with visible progress.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="module-card"><h3>Choose and sync</h3><p>Select only what you want to take with you. Retro prepares videos on the server and installs supported games on the device.</p></article>
+        <article class="module-card"><h3>Browse what is here</h3><p>Offline Library shows downloaded videos under The Tube and installed games under Game Center, grouped like your regular library.</p></article>
+        <article class="module-card"><h3>Catch up later</h3><p>Watch progress and play history wait on the device while the server is unavailable, then sync when you reconnect.</p></article>
+      </div>
+      <p><a class="text-link" href="../setup/index.html#offline">How Offline Library works →</a></p>
     </section>
 
     <section class="section retro-pairing">

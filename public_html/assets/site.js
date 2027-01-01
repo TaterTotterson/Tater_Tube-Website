@@ -117,6 +117,7 @@
         "pi5-hdmi-auto": /pi5-hdmi-auto\.img\.xz$/i,
         xbox: /^Tater-Tube-Retro-v\d+\.\d+\.\d+-xbox\.zip$/i,
         xbox360: /^Tater-Tube-Retro-v\d+\.\d+\.\d+-xbox360\.zip$/i,
+        switch: /^Tater-Tube-Retro-v\d+\.\d+\.\d+-switch\.zip$/i,
       },
     },
     "TaterTotterson/tater-tube-server": {

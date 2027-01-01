@@ -1,6 +1,6 @@
 # Build Guide
 
-The [Retro release page](https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest) provides Pi images, handheld images, and installers for Steam Deck and Linux.
+The [Retro release page](https://github.com/TaterTotterson/Tater-Tube-Retro/releases/latest) provides Pi images, handheld images, Steam Deck and Linux installers, and Xbox, Xbox 360, and Switch ZIPs.
 
 ## Website
 
@@ -19,5 +19,6 @@ For the normal source sync, run `python3 scripts/update_site.py` without the ski
 - [Handheld firmware build profiles](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/HANDHELDS.md#build-a-model)
 - [Steam Deck and Linux release builds](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/BUILDING.md#steam-deck-and-linux-x86_64)
 - [Tagged releases and OTA feeds](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/BUILDING.md#tagged-releases-and-ota-updates)
+- [Nintendo Switch app and support components](https://github.com/TaterTotterson/Tater-Tube-Retro/blob/main/platforms/switch/README.md#build-from-source)
 
 The website’s download page reads the latest published Retro release and links to the image or parts available for the selected device.
